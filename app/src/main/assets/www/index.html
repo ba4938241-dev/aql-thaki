@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>عقل ذكي v3 — تدريب الذكاء والاستجابة</title>
+<style>
+  :root {
+    --bg: #070b18;
+    --bg-grad-1: #16204a;
+    --bg-grad-2: #0a1b2e;
+    --card: rgba(18, 25, 48, 0.78);
+    --card-2: rgba(28, 38, 71, 0.72);
+    --border: rgba(148, 175, 255, 0.16);
+    --border-strong: rgba(34, 211, 238, 0.38);
+    --text: #f3f6ff;
+    --muted: #9aa9d1;
+    --primary: #6366f1;
+    --primary-2: #22d3ee;
+    --accent: #a855f7;
+    --ok: #10b981;
+    --warn: #f59e0b;
+    --danger: #f43f5e;
+    --node-color: 99, 102, 241;
+    --node-color-2: 34, 211, 238;
+    --radius: 20px;
+    --nav-h: 70px;
+  }
+
+  body.theme-emerald {
+    --bg: #04120e; --bg-grad-1: #0b2e26; --bg-grad-2: #051c1d;
+    --card: rgba(10, 32, 27, 0.78); --card-2: rgba(16, 46, 39, 0.72);
+    --border: rgba(52, 211, 153, 0.18); --border-strong: rgba(52, 211, 153, 0.42);
+    --primary: #10b981; --primary-2: #2dd4bf; --accent: #38bdf8;
+    --node-color: 16, 185, 129; --node-color-2: 45, 212, 191;
+  }
+  body.theme-violet {
+    --bg: #0d0719; --bg-grad-1: #2a124c; --bg-grad-2: #160c2e;
+    --card: rgba(29, 16, 52, 0.78); --card-2: rgba(42, 23, 74, 0.72);
+    --border: rgba(192, 132, 252, 0.18); --border-strong: rgba(232, 121, 249, 0.42);
+    --primary: #a855f7; --primary-2: #f472b6; --accent: #818cf8;
+    --node-color: 168, 85, 247; --node-color-2: 244, 114, 182;
+  }
+  body.theme-amber {
+    --bg: #100c06; --bg-grad-1: #2d1f0a; --bg-grad-2: #1c1308;
+    --card: rgba(34, 24, 12, 0.8); --card-2: rgba(48, 34, 17, 0.75);
+    --border: rgba(251, 191, 36, 0.18); --border-strong: rgba(251, 191, 36, 0.42);
+    --primary: #f59e0b; --primary-2: #fbbf24; --accent: #fb7185;
+    --node-color: 245, 158, 11; --node-color-2: 251, 191, 36;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: radial-gradient(circle at 15% 0%, var(--bg-grad-1) 0%, var(--bg) 52%, var(--bg-grad-2) 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body { padding-bottom: calc(var(--nav-h) + 22px); }
+
+  #neuralBg {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none; opacity: 0.6;
+  }
+
+  .topbar, .container, .nav { position: relative; z-index: 2; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 25;
+    background: rgba(7, 11, 24, 0.78);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    padding: 11px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-icon {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 5px 18px rgba(var(--node-color), 0.4);
+    font-size: 19px;
+  }
+  .brand h1 { margin: 0; font-size: 16px; font-weight: 900; }
+  .brand p { margin: 0; font-size: 10.5px; color: var(--muted); }
+  .stats-pill { display: flex; gap: 6px; align-items: center; }
+  .pill {
+    background: var(--card-2); border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+
+  .container { max-width: 720px; margin: 0 auto; padding: 12px 13px 0; }
+  .page { display: none; animation: fadeIn 0.2s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--card);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  }
+  .card-title {
+    margin: 0 0 6px; font-size: 15px; font-weight: 800;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .muted { color: var(--muted); font-size: 12.5px; line-height: 1.6; margin: 0; }
+
+  .hero {
+    background: linear-gradient(135deg, rgba(var(--node-color), 0.34) 0%, rgba(12, 18, 38, 0.88) 55%, rgba(var(--node-color-2), 0.16) 100%);
+    border: 1px solid var(--border-strong);
+  }
+  .hero-flex { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .level-badge {
+    display: inline-block; background: rgba(var(--node-color-2), 0.16);
+    color: var(--primary-2); border: 1px solid var(--border-strong);
+    padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; margin-bottom: 5px;
+  }
+
+  .ring-wrap { position: relative; width: 84px; height: 84px; flex-shrink: 0; }
+  .ring-wrap svg { width: 84px; height: 84px; transform: rotate(-90deg); }
+  .ring-center {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .ring-val { font-size: 20px; font-weight: 900; line-height: 1; }
+  .ring-lbl { font-size: 9.5px; color: var(--muted); margin-top: 2px; }
+
+  .progress-wrap {
+    margin-top: 10px; background: rgba(255,255,255,0.08);
+    height: 8px; border-radius: 999px; overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--primary-2));
+    border-radius: 999px; transition: width 0.4s ease;
+  }
+
+  .week-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 10px; }
+  .day-dot {
+    text-align: center; padding: 5px 2px; border-radius: 10px;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    font-size: 10.5px; color: var(--muted); font-weight: 700;
+  }
+  .day-dot.hit { background: rgba(var(--node-color-2), 0.2); border-color: var(--primary-2); color: var(--text); }
+  .day-dot .dot { width: 6px; height: 6px; border-radius: 50%; margin: 3px auto 0; background: rgba(255,255,255,0.18); }
+  .day-dot.hit .dot { background: var(--primary-2); box-shadow: 0 0 8px var(--primary-2); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .stat-box {
+    background: rgba(7, 11, 24, 0.55); border: 1px solid var(--border);
+    border-radius: 13px; padding: 10px 6px; text-align: center;
+  }
+  .stat-num { font-size: 18px; font-weight: 900; color: #fff; }
+  .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  .btn {
+    border: none; cursor: pointer; font-family: inherit; font-weight: 800;
+    border-radius: 13px; padding: 11px 14px; font-size: 13.5px;
+    transition: transform 0.1s ease, filter 0.12s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn:active { transform: scale(0.94); filter: brightness(1.12); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff; box-shadow: 0 5px 16px rgba(var(--node-color), 0.34);
+  }
+  .btn-cyan {
+    background: linear-gradient(135deg, var(--primary-2), var(--primary));
+    color: #06131f;
+  }
+  .btn-ok { background: var(--ok); color: #052e20; }
+  .btn-warn { background: var(--warn); color: #2b1802; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-ghost { background: rgba(255,255,255,0.07); color: var(--text); border: 1px solid var(--border); }
+  .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+  .btn-block { width: 100%; }
+
+  /* Custom dark pill selector (replaces ugly native white select dialogs!) */
+  .choice-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .choice-pill {
+    flex: 1; min-width: 82px; text-align: center;
+    padding: 8px 9px; border-radius: 11px; font-size: 12px; font-weight: 700;
+    background: rgba(7, 11, 24, 0.72); border: 1px solid var(--border);
+    color: var(--muted); cursor: pointer; transition: 0.15s;
+  }
+  .choice-pill:active { transform: scale(0.95); }
+  .choice-pill.active {
+    background: rgba(var(--node-color-2), 0.22);
+    border-color: var(--primary-2); color: #fff;
+  }
+
+  .mission-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px; border-radius: 13px;
+    background: rgba(7, 11, 24, 0.48); border: 1px solid var(--border);
+    margin-bottom: 7px; cursor: pointer; transition: transform 0.1s, border-color 0.2s;
+  }
+  .mission-item:active { transform: scale(0.98); }
+  .mission-item:last-child { margin-bottom: 0; }
+  .mission-item.done { border-color: rgba(16, 185, 129, 0.35); }
+  .mission-left { display: flex; align-items: center; gap: 10px; }
+  .check-circle {
+    width: 23px; height: 23px; border-radius: 50%;
+    border: 2px solid var(--muted); display: flex; align-items: center; justify-content: center;
+    font-size: 12.5px; flex-shrink: 0; transition: all 0.2s;
+  }
+  .mission-item.done .check-circle { background: var(--ok); border-color: var(--ok); color: #052e20; font-weight: 900; }
+  .mission-item.done .mission-text { text-decoration: line-through; color: var(--muted); }
+  .mission-text { font-size: 13px; font-weight: 700; }
+
+  .seg-tabs {
+    display: flex; gap: 4px; background: rgba(7, 11, 24, 0.78);
+    border: 1px solid var(--border); padding: 4px; border-radius: 14px;
+    margin-bottom: 12px; overflow-x: auto; scrollbar-width: none;
+  }
+  .seg-tabs::-webkit-scrollbar { display: none; }
+  .seg-btn {
+    flex: 1; border: none; background: transparent; color: var(--muted);
+    font-family: inherit; font-weight: 800; font-size: 12px;
+    padding: 8px 9px; border-radius: 10px; cursor: pointer; transition: 0.15s;
+    white-space: nowrap;
+  }
+  .seg-btn.active { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #06131f; }
+
+  /* Game Launcher Grid */
+  .game-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .game-tile {
+    background: rgba(7, 11, 24, 0.62); border: 1px solid var(--border);
+    border-radius: 16px; padding: 13px 12px; cursor: pointer;
+    text-align: right; transition: transform 0.12s, border-color 0.2s;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .game-tile:active { transform: scale(0.96); border-color: var(--primary-2); }
+  .game-tile .gt-ico { font-size: 24px; line-height: 1; margin-bottom: 2px; }
+  .game-tile .gt-name { font-size: 13.5px; font-weight: 800; color: #fff; }
+  .game-tile .gt-sub { font-size: 11px; color: var(--muted); }
+  .game-tile .gt-best { font-size: 11px; color: var(--primary-2); font-weight: 800; margin-top: 2px; }
+
+  .insight-box {
+    padding: 11px 12px; border-radius: 13px;
+    background: rgba(var(--node-color-2), 0.11);
+    border: 1px solid var(--border-strong);
+    font-size: 12.5px; line-height: 1.65;
+  }
+  .insight-box strong { color: var(--primary-2); }
+
+  .brain-item {
+    background: rgba(7, 11, 24, 0.5); border: 1px solid var(--border);
+    border-radius: 13px; margin-bottom: 8px; overflow: hidden;
+  }
+  .brain-head {
+    padding: 12px 13px; display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; font-weight: 800; font-size: 13px;
+  }
+  .brain-head .tag {
+    font-size: 10px; padding: 3px 8px; border-radius: 999px;
+    background: rgba(var(--node-color), 0.24); color: #e2e8ff; font-weight: 700;
+  }
+  .brain-body {
+    display: none; padding: 0 13px 13px; border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 12.5px; line-height: 1.7; color: #dbe4ff;
+  }
+  .brain-item.open .brain-body { display: block; padding-top: 10px; }
+  .tip-box {
+    margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+    background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3);
+    color: #a7f3d0; font-size: 12px;
+  }
+
+  .region-chip {
+    display: inline-flex; align-items: center;
+    padding: 6px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    margin: 2px; cursor: pointer; color: var(--text);
+  }
+  .region-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  .pillar-row { margin-bottom: 8px; }
+  .pillar-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+  .pillar-track { height: 8px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+  .pillar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--primary-2)); transition: width 0.5s ease; }
+
+  .flashcard {
+    min-height: 180px; border-radius: 18px;
+    background: linear-gradient(145deg, rgba(var(--node-color), 0.25), rgba(10, 15, 32, 0.92));
+    border: 1.5px solid var(--border-strong);
+    padding: 20px 16px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    cursor: pointer; transition: transform 0.14s ease;
+  }
+  .flashcard:active { transform: scale(0.98); }
+  .flashcard.flipped { background: linear-gradient(145deg, rgba(var(--node-color-2), 0.22), rgba(10, 15, 32, 0.94)); }
+  .fc-cat {
+    font-size: 11px; color: var(--primary-2); background: rgba(var(--node-color-2), 0.14);
+    padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; font-weight: 800;
+  }
+  .fc-text { font-size: 17px; font-weight: 800; line-height: 1.6; }
+  .fc-hint { font-size: 11.5px; color: var(--muted); margin-top: 10px; }
+
+  .chunk-card {
+    background: rgba(7,11,24,0.62); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px; margin-bottom: 8px; font-size: 13.5px; line-height: 1.8;
+  }
+  .cloze-blank {
+    display: inline-block; padding: 1px 8px; margin: 0 2px; border-radius: 6px;
+    background: rgba(var(--node-color-2), 0.22); color: var(--primary-2);
+    border: 1px dashed var(--primary-2); cursor: pointer; font-weight: 800;
+  }
+  .cloze-blank.revealed { background: rgba(16,185,129,0.2); color: #a7f3d0; border-style: solid; border-color: var(--ok); }
+
+  input, textarea {
+    width: 100%; background: rgba(7, 11, 24, 0.85); color: var(--text);
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 12px; font-family: inherit; font-size: 13.5px;
+    outline: none; margin-bottom: 9px;
+  }
+  input:focus, textarea:focus { border-color: var(--primary-2); }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 700; }
+
+  /* Game Arena */
+  .game-arena {
+    background: rgba(7, 11, 24, 0.76); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px; text-align: center; margin-top: 8px;
+  }
+  .big-display {
+    font-size: 34px; font-weight: 900; letter-spacing: 4px;
+    color: var(--primary-2); margin: 14px 0; direction: ltr;
+  }
+  .tile-grid { display: grid; gap: 8px; max-width: 245px; margin: 12px auto; }
+  .tile {
+    aspect-ratio: 1; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--card-2); cursor: pointer; transition: 0.12s;
+  }
+  .tile:active { transform: scale(0.92); }
+  .tile.lit {
+    background: linear-gradient(135deg, var(--primary-2), var(--primary));
+    box-shadow: 0 0 20px rgba(var(--node-color-2), 0.75); border-color: #fff;
+  }
+  .tile.ok { background: var(--ok); }
+  .tile.bad { background: var(--danger); }
+
+  .stroop-word { font-size: 40px; font-weight: 900; margin: 12px 0 16px; }
+  .stroop-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .react-pad {
+    height: 165px; border-radius: 16px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-weight: 900; font-size: 20px;
+    cursor: pointer; user-select: none; margin: 10px 0; transition: background 0.1s;
+    border: 2px solid var(--border); background: rgba(var(--node-color), 0.25);
+  }
+  .react-pad.wait { background: rgba(244, 63, 94, 0.35); border-color: var(--danger); }
+  .react-pad.go { background: rgba(16, 185, 129, 0.48); border-color: var(--ok); color: #fff; }
+
+  /* Fast Target Tap Arena */
+  .target-box {
+    position: relative; width: 100%; height: 240px; border-radius: 16px;
+    background: rgba(4, 8, 20, 0.9); border: 1px solid var(--border-strong);
+    overflow: hidden; margin: 10px 0;
+  }
+  .target-dot {
+    position: absolute; width: 52px; height: 52px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff, var(--primary-2) 45%, var(--primary));
+    box-shadow: 0 0 22px rgba(var(--node-color-2), 0.8);
+    border: 2px solid #fff; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 900; color: #06131f;
+    animation: popIn 0.14s ease;
+  }
+  .target-dot.decoy {
+    background: radial-gradient(circle at 35% 35%, #fecdd3, #f43f5e 65%);
+    box-shadow: 0 0 20px rgba(244, 63, 94, 0.75); color: #fff;
+  }
+  @keyframes popIn { from { transform: scale(0.2); } to { transform: scale(1); } }
+
+  /* Task Switching Card */
+  .switch-card {
+    padding: 20px 14px; border-radius: 16px; margin: 12px 0;
+    border: 2.5px solid var(--primary-2);
+    background: rgba(7, 11, 24, 0.88);
+  }
+  .switch-card.rule-parity { border-color: #22d3ee; box-shadow: 0 0 18px rgba(34,211,238,0.25); }
+  .switch-card.rule-size { border-color: #f59e0b; box-shadow: 0 0 18px rgba(245,158,11,0.25); }
+
+  /* Timer & Breath */
+  .timer-circle {
+    width: 164px; height: 164px; border-radius: 50%; margin: 8px auto 12px;
+    border: 8px solid rgba(var(--node-color), 0.25);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle, rgba(var(--node-color), 0.16), rgba(7, 11, 24, 0.85));
+  }
+  .timer-num { font-size: 36px; font-weight: 900; direction: ltr; }
+  .timer-lbl { font-size: 11.5px; color: var(--muted); }
+
+  .breath-wrap { display: flex; flex-direction: column; align-items: center; padding: 26px 0 20px; }
+  .breath-orb {
+    width: 110px; height: 110px; border-radius: 50%;
+    background: radial-gradient(circle, var(--primary-2), var(--primary));
+    box-shadow: 0 0 36px rgba(var(--node-color-2), 0.55);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 22px; color: #06131f;
+    transform: scale(0.84); transition: transform 3.8s ease-in-out;
+  }
+  .breath-orb.expand { transform: scale(1.24); }
+  .breath-phase { margin-top: 26px; font-size: 15px; font-weight: 800; color: var(--primary-2); }
+
+  .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .theme-card {
+    padding: 11px; border-radius: 13px; cursor: pointer;
+    border: 1.5px solid var(--border); background: rgba(7,11,24,0.6);
+    display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 12.5px;
+  }
+  .theme-card.active { border-color: var(--primary-2); background: rgba(var(--node-color-2), 0.14); }
+  .swatch { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; }
+
+  .saved-card {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    padding: 10px 11px; border-radius: 12px; background: rgba(7, 11, 24, 0.5);
+    border: 1px solid var(--border); margin-bottom: 7px;
+  }
+  .saved-card strong { font-size: 13px; display: block; margin-bottom: 2px; }
+  .saved-card span { font-size: 11px; color: var(--muted); }
+
+  .nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+    height: var(--nav-h);
+    background: rgba(7, 11, 24, 0.92);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-around; align-items: center;
+    padding: 0 6px 6px;
+  }
+  .nav-btn {
+    background: none; border: none; color: var(--muted); font-family: inherit;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 10.5px; font-weight: 800; padding: 6px 6px; border-radius: 13px;
+    cursor: pointer; flex: 1; transition: 0.15s;
+  }
+  .nav-btn:active { transform: scale(0.92); }
+  .nav-btn .ico { font-size: 20px; line-height: 1; }
+  .nav-btn.active {
+    color: #fff;
+    background: rgba(var(--node-color), 0.28);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+  }
+
+  /* Crisp single-line toast positioned cleanly above nav */
+  .toast {
+    position: fixed; bottom: calc(var(--nav-h) + 12px); left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--primary-2); color: #06131f;
+    font-weight: 900; font-size: 12.5px;
+    padding: 9px 18px; border-radius: 999px;
+    white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+    opacity: 0; pointer-events: none; transition: all 0.2s ease;
+    z-index: 60; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .mt-1 { margin-top: 6px; }
+  .mt-2 { margin-top: 11px; }
+  .mb-0 { margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+<canvas id="neuralBg"></canvas>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">🧠</div>
+    <div>
+      <h1>عقل ذكي</h1>
+      <p>ذكاء • استجابة • ذاكرة</p>
+    </div>
+  </div>
+  <div class="stats-pill">
+    <div class="pill">🔥 <span id="hdrStreak">0</span></div>
+    <div class="pill">⚡ <span id="hdrXp">0</span></div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- PAGE 1: HOME (Streamlined & clean) -->
+  <section id="page-home" class="page active">
+    <div class="card hero">
+      <div class="hero-flex">
+        <div style="flex:1;">
+          <span class="level-badge" id="lvlBadge">المستوى 1 • مبتدئ ذكي</span>
+          <h2 style="margin:0; font-size:18.5px;">جاهزية دماغك اليوم</h2>
+          <p class="muted" style="margin-top:3px; color:#d3ddfb;" id="xpText">0 / 100 نقطة للمستوى التالي</p>
+        </div>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 90 90">
+            <circle cx="45" cy="45" r="37" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="8"/>
+            <circle id="readyRing" cx="45" cy="45" r="37" fill="none" stroke="url(#ringGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="232.4" stroke-dashoffset="232.4"/>
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#22d3ee"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-val" id="readyScore">0</span>
+            <span class="ring-lbl">جاهزية</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-bar" id="lvlBar"></div></div>
+      <div class="week-strip" id="weekStrip"></div>
+
+      <div class="grid-3 mt-2">
+        <div class="stat-box">
+          <div class="stat-num" id="statDue">0</div>
+          <div class="stat-lbl">للمراجعة الآن</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statBestReact">--</div>
+          <div class="stat-lbl">أسرع استجابة</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statTodayGames">0</div>
+          <div class="stat-lbl">تمارين اليوم</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between" style="margin-bottom:8px;">
+        <h3 class="card-title mb-0">🧭 خطة البناء الذكية</h3>
+        <button class="btn btn-ghost btn-sm" onclick="go('basics'); basicsTab('lab', document.getElementById('btnLabTab'));">التحليل</button>
+      </div>
+      <div class="insight-box" id="autoPlanBox"></div>
+    </div>
+
+    <div class="card">
+      <div class="row-between" style="margin-bottom:8px;">
+        <h3 class="card-title mb-0">✅ مهام اليوم</h3>
+        <span class="muted" id="todayDoneText" style="font-size:11.5px; font-weight:800; direction:ltr; unicode-bidi:isolate;">0 / 4</span>
+      </div>
+      <div id="missionList"></div>
+    </div>
+
+    <div class="card" style="padding:13px 15px;">
+      <div class="row-between" style="margin-bottom:6px;">
+        <h3 class="card-title mb-0" style="font-size:14px;">💡 نصيحة ذكية</h3>
+        <button class="btn btn-ghost btn-sm" style="padding:4px 10px; font-size:11px; border-radius:999px;" onclick="nextTip()">التالي ↻</button>
+      </div>
+      <p class="muted" id="smartTipText" style="font-size:12.5px; line-height:1.65; color:#d8e3ff;"></p>
+    </div>
+  </section>
+
+  <!-- PAGE 2: BRAIN BASICS & DIAGNOSTIC -->
+  <section id="page-basics" class="page">
+    <div class="seg-tabs">
+      <button class="seg-btn active" id="btnMapTab" onclick="basicsTab('map', this)">خريطة الدماغ</button>
+      <button class="seg-btn" id="btnLabTab" onclick="basicsTab('lab', this)">تحليل الأداء</button>
+      <button class="seg-btn" id="btnLawsTab" onclick="basicsTab('laws', this)">القوانين</button>
+    </div>
+
+    <div id="basics-map" class="card">
+      <h2 class="card-title">🔬 خريطة أساسيات الدماغ</h2>
+      <div style="text-align:center; padding:4px 0;">
+        <svg viewBox="0 0 320 190" width="100%" style="max-width:310px;">
+          <defs>
+            <linearGradient id="bgBrain" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#312e81" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#0e7490" stop-opacity="0.52"/>
+            </linearGradient>
+          </defs>
+          <path d="M55,105 C42,68 72,30 120,26 C148,14 195,18 220,38 C258,42 278,74 268,108 C262,130 238,142 215,140 C200,156 172,162 150,152 C142,168 122,175 110,165 C106,150 96,144 82,140 C62,136 58,122 55,105 Z" fill="url(#bgBrain)" stroke="rgba(165,180,252,0.58)" stroke-width="2"/>
+          <circle id="svg-pfc" cx="222" cy="78" r="24" fill="rgba(99,102,241,0.58)" stroke="#a5b4fc" stroke-width="3" style="cursor:pointer" onclick="selectRegion('pfc')"/>
+          <text x="222" y="82" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold" pointer-events="none">الجبهي</text>
+          <circle id="svg-hippo" cx="152" cy="108" r="21" fill="rgba(34,211,238,0.52)" stroke="#67e8f9" stroke-width="1.5" style="cursor:pointer" onclick="selectRegion('hippo')"/>
+          <text x="152" y="112" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold" pointer-events="none">الحُصين</text>
+          <circle id="svg-par" cx="148" cy="54" r="20" fill="rgba(168,85,247,0.52)" stroke="#d8b4fe" stroke-width="1.5" style="cursor:pointer" onclick="selectRegion('par')"/>
+          <text x="148" y="58" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold" pointer-events="none">الجداري</text>
+          <circle id="svg-temp" cx="192" cy="120" r="18" fill="rgba(245,158,11,0.52)" stroke="#fcd34d" stroke-width="1.5" style="cursor:pointer" onclick="selectRegion('temp')"/>
+          <text x="192" y="124" font-size="9" fill="#fff" text-anchor="middle" font-weight="bold" pointer-events="none">الصدغي</text>
+          <circle id="svg-cer" cx="96" cy="122" r="19" fill="rgba(16,185,129,0.52)" stroke="#6ee7b7" stroke-width="1.5" style="cursor:pointer" onclick="selectRegion('cer')"/>
+          <text x="96" y="126" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold" pointer-events="none">المخيخ</text>
+          <circle id="svg-occ" cx="84" cy="78" r="19" fill="rgba(244,63,94,0.5)" stroke="#fda4af" stroke-width="1.5" style="cursor:pointer" onclick="selectRegion('occ')"/>
+          <text x="84" y="82" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold" pointer-events="none">القذالي</text>
+        </svg>
+      </div>
+      <div id="regionChips" style="text-align:center;"></div>
+      <div class="card mt-2 mb-0" style="background:rgba(7,11,24,0.72); border-color:var(--border-strong);">
+        <h3 class="card-title" id="regTitle" style="color:var(--primary-2);"></h3>
+        <p class="muted" id="regDesc"></p>
+        <div class="tip-box" id="regTip"></div>
+      </div>
+    </div>
+
+    <div id="basics-lab" style="display:none;">
+      <div class="card">
+        <h2 class="card-title">📊 تحليل قدرات دماغك</h2>
+        <div style="text-align:center; margin:4px 0;">
+          <svg id="radarSvg" viewBox="0 0 280 245" width="100%" style="max-width:280px;"></svg>
+        </div>
+        <div id="pillarBars"></div>
+        <div class="insight-box mt-2" id="labDiagnosis"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">🩺 حالة نومك وتركيزك اليوم</h3>
+        <label>ساعات النوم</label>
+        <div class="choice-row" id="sleepChoices">
+          <div class="choice-pill" data-val="low" onclick="setDiag('sleep','low')">أقل من 6</div>
+          <div class="choice-pill" data-val="mid" onclick="setDiag('sleep','mid')">6 - 7 ساعات</div>
+          <div class="choice-pill" data-val="high" onclick="setDiag('sleep','high')">7 - 9 ممتاز</div>
+        </div>
+        <label>مستوى التشتت</label>
+        <div class="choice-row" id="focusChoices">
+          <div class="choice-pill" data-val="high" onclick="setDiag('focus','high')">تشتت عالي</div>
+          <div class="choice-pill" data-val="mid" onclick="setDiag('focus','mid')">متوسط</div>
+          <div class="choice-pill" data-val="low" onclick="setDiag('focus','low')">تركيز عميق</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="basics-laws" class="card" style="display:none;">
+      <h2 class="card-title">📖 قوانين الدماغ وعدم النسيان</h2>
+      <div id="lawsList"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: MEMORY -->
+  <section id="page-memory" class="page">
+    <div class="seg-tabs">
+      <button class="seg-btn active" onclick="memTab('review', this)">مراجعة</button>
+      <button class="seg-btn" onclick="memTab('cloze', this)">تجزئة نص</button>
+      <button class="seg-btn" onclick="memTab('add', this)">إضافة</button>
+      <button class="seg-btn" onclick="memTab('methods', this)">طرق</button>
+    </div>
+
+    <div id="mem-review">
+      <div class="card">
+        <div class="row-between">
+          <h2 class="card-title mb-0">🗂️ بطاقات التكرار المتباعد</h2>
+          <span class="pill" id="dueBadge">0 مستحقة</span>
+        </div>
+        <div id="reviewArea" class="mt-2"></div>
+      </div>
+      <div class="card">
+        <div class="row-between">
+          <h3 class="card-title mb-0">المحفوظة</h3>
+          <span class="muted" id="totalCardsLbl"></span>
+        </div>
+        <div id="allCardsList" class="mt-2"></div>
+      </div>
+    </div>
+
+    <div id="mem-cloze" style="display:none;">
+      <div class="card">
+        <h2 class="card-title">✂️ مولّد الفراغات للاختبار الذاتي</h2>
+        <textarea id="clozeInput" rows="3" placeholder="الصق أي نص بدك تحفظه..."></textarea>
+        <div class="grid-2">
+          <button class="btn btn-primary" onclick="generateCloze()">إنشاء اختبار</button>
+          <button class="btn btn-ghost" onclick="sampleCloze()">مثال جاهز</button>
+        </div>
+      </div>
+      <div id="clozeResult" class="card" style="display:none;">
+        <div class="row-between" style="margin-bottom:8px;">
+          <h3 class="card-title mb-0">اضغط على الفراغ للكشف</h3>
+          <button class="btn btn-cyan btn-sm" onclick="revealAllCloze()">كشف الكل</button>
+        </div>
+        <div id="clozeList"></div>
+      </div>
+    </div>
+
+    <div id="mem-add" style="display:none;">
+      <div class="card">
+        <h2 class="card-title">➕ إضافة بطاقة جديدة</h2>
+        <label>التصنيف</label>
+        <div class="choice-row" id="catChoices">
+          <div class="choice-pill active" data-val="أساسيات الدماغ" onclick="pickCat(this)">الدماغ</div>
+          <div class="choice-pill" data-val="دراسة" onclick="pickCat(this)">دراسة</div>
+          <div class="choice-pill" data-val="لغات" onclick="pickCat(this)">لغات</div>
+          <div class="choice-pill" data-val="عام" onclick="pickCat(this)">عام</div>
+        </div>
+        <label>السؤال أو المعلومة</label>
+        <textarea id="newQ" rows="2" placeholder="اكتب السؤال..."></textarea>
+        <label>الجواب</label>
+        <textarea id="newA" rows="2" placeholder="اكتب الجواب المختصر..."></textarea>
+        <button class="btn btn-primary btn-block" onclick="addCard()">حفظ البطاقة (+10)</button>
+      </div>
+    </div>
+
+    <div id="mem-methods" style="display:none;">
+      <div class="card">
+        <h2 class="card-title">🧩 أقوى 4 طرق ضد النسيان</h2>
+        <div id="methodsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: INTELLIGENCE, GROWTH & INTERACTION GAMES -->
+  <section id="page-games" class="page">
+
+    <!-- Clean Game Selector Menu -->
+    <div id="gamesMenuView">
+      <div class="card">
+        <div class="row-between" style="margin-bottom:8px;">
+          <h2 class="card-title mb-0">🎮 ألعاب الذكاء والاستجابة (8 ألعاب)</h2>
+          <span class="pill" id="gamesTodayBadge">0 اليوم</span>
+        </div>
+        <p class="muted" style="margin-bottom:10px;">اختَر تمريناً لتقوية سرعة التفاعل، المنطق، أو الذاكرة.</p>
+        <div class="game-menu" id="gameMenuGrid"></div>
+        <div class="tip-box mt-2" style="font-size:11.5px;">💡 نصيحة: 5 دقائق لعب يومي بتركيز ترفع سرعة الاستجابة والذاكرة أكثر من جلسة طويلة متعبة.</div>
+      </div>
+    </div>
+
+    <!-- Active Game Wrapper -->
+    <div id="activeGameView" style="display:none;">
+      <button class="btn btn-ghost btn-sm" style="margin-bottom:9px; padding:6px 11px; font-size:12px; border-radius:999px;" onclick="closeGame()">→ رجوع</button>
+
+      <!-- 1. Fast Target Tap -->
+      <div id="game-targets" class="card game-panel" style="display:none;">
+        <h2 class="card-title">🎯 نقر الأهداف السريعة</h2>
+        <p class="muted">اضغط الدائرة الزرقاء بأسرع وقت وتجنب الحمراء!</p>
+        <div class="game-arena">
+          <div class="row-between" style="font-size:12px; color:var(--muted);">
+            <span>نقاط: <strong id="tgtScore" style="color:#fff">0</strong></span>
+            <span>الأفضل: <strong id="tgtBest" style="color:var(--primary-2)">0</strong></span>
+            <span>الوقت: <strong id="tgtTime" style="color:#fcd34d">20</strong>ث</span>
+          </div>
+          <div class="target-box" id="targetBox"></div>
+          <button id="tgtStartBtn" class="btn btn-cyan btn-block" onclick="startTargets()">ابدأ (20 ثانية)</button>
+          <p id="tgtMsg" class="muted mt-1"></p>
+        </div>
+      </div>
+
+      <!-- 2. Reaction Time -->
+      <div id="game-react" class="card game-panel" style="display:none;">
+        <h2 class="card-title">⚡ سرعة رد الفعل (ms)</h2>
+        <p class="muted">أول ما يتحول المربع للأخضر اضغط فوراً.</p>
+        <div class="game-arena">
+          <div class="row-between" style="font-size:12px; color:var(--muted);">
+            <span>آخر نتيجة: <strong id="reactLast" style="color:#fff">--</strong></span>
+            <span>الأسرع: <strong id="reactBest" style="color:var(--primary-2)">--</strong></span>
+          </div>
+          <div id="reactPad" class="react-pad" onclick="tapReact()">
+            <span id="reactTitle">اضغط للبدء</span>
+            <span id="reactSub" style="font-size:12px; color:var(--muted); margin-top:5px;">استعد للأخضر</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Logic Sequences (IQ Growth) -->
+      <div id="game-logic" class="card game-panel" style="display:none;">
+        <h2 class="card-title">🧩 أنماط الذكاء والمنطق</h2>
+        <p class="muted">اكتشف القاعدة واختر الرقم التالي في التسلسل.</p>
+        <div class="game-arena">
+          <div class="row-between" style="font-size:12px; color:var(--muted);">
+            <span>سلسلة صح: <strong id="logScore" style="color:#6ee7b7">0</strong></span>
+            <span>الأفضل: <strong id="logBest" style="color:var(--primary-2)">0</strong></span>
+          </div>
+          <div id="logSeq" class="big-display" style="font-size:26px; letter-spacing:2px;">2 , 4 , 8 , ?</div>
+          <div id="logChoices" class="grid-2" style="display:none;"></div>
+          <button id="logStartBtn" class="btn btn-primary btn-block" onclick="startLogic()">ابدأ التحدي</button>
+          <p id="logMsg" class="muted mt-1"></p>
+        </div>
+      </div>
+
+      <!-- 4. Task Switching (Cognitive Flexibility) -->
+      <div id="game-switch" class="card game-panel" style="display:none;">
+        <h2 class="card-title">🔀 التبديل الذهني السريع</h2>
+        <p class="muted">لون الإطار يغيّر القاعدة فوراً — درّب مرونة دماغك!</p>
+        <div class="game-arena">
+          <div class="row-between" style="font-size:12px; color:var(--muted);">
+            <span>نقاط: <strong id="swScore" style="color:#fff">0</strong></span>
+            <span>الأفضل: <strong id="swBest" style="color:var(--primary-2)">0</strong></span>
+            <span>الوقت: <strong id="swTime" style="color:#fcd34d">30</strong>ث</span>
+          </div>
+          <div id="swCard" class="switch-card" style="display:none;">
+            <div id="swRule" style="font-size:13px; font-weight:800; color:var(--primary-2);"></div>
+            <div id="swNum" style="font-size:48px; font-weight:900; margin:6px 0;"></div>
+          </div>
+          <div id="swBtns" class="grid-2" style="display:none;"></div>
+          <button id="swStartBtn" class="btn btn-primary btn-block" onclick="startSwitch()">ابدأ (30 ثانية)</button>
+          <p id="swMsg" class="muted mt-1"></p>
+        </div>
+      </div>
+
+      <!-- 5. Digit Span -->
+      <div id="game-digits" class="card game-panel" style="display:none;">
+        <h2 class="card-title">🔢 ذاكرة الأرقام</h2>
+        <p class="muted">احفظ الرقم واكتبه بالترتيب لتوسيع الذاكرة العاملة.</p>
+        <div class="game-arena">
+          <div class="row-between" style="font-size:12px; color:var(--muted);">
+            <span>المستوى: <strong id="digLen" style="color:#fff">3</strong></span>
+            <span>الأفضل: <strong id="digBest" style="color:var(--primary-2)">0</strong></span>
+          </div>
+          <div id="digDisplay" class="big-display">---</div>
+          <div id="digInputWrap" style="display:none;">
+            <input type="number" id="digInput" placeholder="اكتب الأرقام..." style="text-align:center; font-size:20px; letter-spacing:4px; direction:ltr;">
+            <button class="btn btn-ok btn-block" onclick="checkDigits()">تحقق</button>
+          </div>
+          <button id="digStartBtn" class="btn btn-primary btn-block" onclick="startDigits()">ابدأ الجولة</button>
+          <p id="digMsg" class="muted mt-1"></p>
+        </div>
+      </div>
+
+      <!-- 6. Visual Grid -->
+      <div id="game-grid" class="card game-panel" style="display:none;">
+        <h2 class="card-title">🟦 الذاكرة المكانية</h2>
+        <p class="muted">اضغط المربعات اللي ضوت بنفس الترتيب.</p>
+        <div class="game-arena">
+          <div class="row-between" style="font-size:12px; color:var(--muted);">
+            <span>التسلسل: <strong id="gridLen" style="color:#fff">3</strong></span>
+            <span>الأفضل: <strong id="gridBest" style="color:var(--primary-2)">0</strong></span>
+          </div>
+          <div class="tile-grid" id="tileGrid" style="grid-template-columns: repeat(3, 1fr);"></div>
+          <button id="gridStartBtn" class="btn btn-primary btn-block" onclick="startGrid()">ابدأ التحدي</button>
+          <p id="gridMsg" class="muted mt-1"></p>
+        </div>
+      </div>
+
+      <!-- 7. Stroop -->
+      <div id="game-stroop" class="card game-panel" style="display:none;">
+        <h2 class="card-title">🎨 اختبار ستروب</h2>
+        <p class="muted">اضغط على <strong>لون الخط</strong> مش معنى الكلمة!</p>
+        <div class="game-arena">
+          <div class="row-between" style="font-size:12px; color:var(--muted);">
+            <span>نقاط: <strong id="strScore" style="color:#fff">0</strong></span>
+            <span>الأفضل: <strong id="strBest" style="color:var(--primary-2)">0</strong></span>
+            <span>الوقت: <strong id="strTime" style="color:#fcd34d">30</strong>ث</span>
+          </div>
+          <div id="strWord" class="stroop-word">جاهز؟</div>
+          <div id="strBtns" class="stroop-btns" style="display:none;"></div>
+          <button id="strStartBtn" class="btn btn-cyan btn-block" onclick="startStroop()">ابدأ (30 ثانية)</button>
+          <p id="strMsg" class="muted mt-1"></p>
+        </div>
+      </div>
+
+      <!-- 8. Mental Math -->
+      <div id="game-math" class="card game-panel" style="display:none;">
+        <h2 class="card-title">🧮 الحساب الذهني السريع</h2>
+        <p class="muted">اختر الجواب الصحيح بأسرع وقت.</p>
+        <div class="game-arena">
+          <div class="row-between" style="font-size:12px; color:var(--muted);">
+            <span>صح: <strong id="mathScore" style="color:#6ee7b7">0</strong></span>
+            <span>الأفضل: <strong id="mathBest" style="color:var(--primary-2)">0</strong></span>
+          </div>
+          <div id="mathQ" class="big-display" style="letter-spacing:1px;">? + ?</div>
+          <div id="mathChoices" class="grid-2" style="display:none;"></div>
+          <button id="mathStartBtn" class="btn btn-primary btn-block" onclick="startMath()">ابدأ</button>
+          <p id="mathMsg" class="muted mt-1"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 5: HABITS, BREATHING & SETTINGS -->
+  <section id="page-habits" class="page">
+    <div class="seg-tabs">
+      <button class="seg-btn active" onclick="habTab('focus', this)">تركيز وتنفس</button>
+      <button class="seg-btn" onclick="habTab('list', this)">العادات</button>
+      <button class="seg-btn" onclick="habTab('theme', this)">المظهر</button>
+    </div>
+
+    <div id="hab-focus">
+      <div class="card">
+        <h2 class="card-title">⏱️ مؤقت التركيز العميق</h2>
+        <div class="timer-circle">
+          <div class="timer-num" id="timerDisplay">25:00</div>
+          <div class="timer-lbl" id="timerStatus">جاهز للتركيز</div>
+        </div>
+        <div class="grid-3" style="margin-bottom:9px;">
+          <button class="btn btn-ghost btn-sm" onclick="setTimer(15)">15 دقيقة</button>
+          <button class="btn btn-ghost btn-sm" onclick="setTimer(25)">25 دقيقة</button>
+          <button class="btn btn-ghost btn-sm" onclick="setTimer(45)">45 دقيقة</button>
+        </div>
+        <div class="grid-2">
+          <button class="btn btn-primary" id="timerToggleBtn" onclick="toggleTimer()">ابدأ</button>
+          <button class="btn btn-ghost" onclick="resetTimer()">إعادة ضبط</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">🌬️ التنفس العصبي (4-4-4-4)</h2>
+        <div class="breath-wrap">
+          <div class="breath-orb" id="breathOrb">4</div>
+          <div class="breath-phase" id="breathPhase">اضغط ابدأ للتنفس</div>
+        </div>
+        <button class="btn btn-cyan btn-block" id="breathBtn" onclick="toggleBreath()">ابدأ جلسة تنفس</button>
+      </div>
+    </div>
+
+    <div id="hab-list" style="display:none;">
+      <div class="card">
+        <h2 class="card-title">⚙️ عادات برمجة الدماغ اليومية</h2>
+        <div id="habitList"></div>
+        <div class="row mt-2">
+          <input type="text" id="newHabitInput" placeholder="أضف عادة جديدة..." style="margin-bottom:0;">
+          <button class="btn btn-cyan btn-sm" onclick="addHabit()" style="white-space:nowrap; height:42px;">إضافة</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">🎯 نية وهدف اليوم</h2>
+        <textarea id="goalInput" rows="2" placeholder="اكتب جملة تبرمج فيها تركيزك اليوم..."></textarea>
+        <button class="btn btn-primary btn-block" onclick="saveGoal()">حفظ الهدف</button>
+      </div>
+    </div>
+
+    <div id="hab-theme" style="display:none;">
+      <div class="card">
+        <h2 class="card-title">🎨 المظهر والخلفية</h2>
+        <div class="theme-grid">
+          <div class="theme-card" data-theme="default" onclick="setTheme('default')">
+            <div class="swatch" style="background:linear-gradient(135deg,#6366f1,#22d3ee)"></div>كوني عصبي
+          </div>
+          <div class="theme-card" data-theme="emerald" onclick="setTheme('emerald')">
+            <div class="swatch" style="background:linear-gradient(135deg,#10b981,#2dd4bf)"></div>زمردي هادئ
+          </div>
+          <div class="theme-card" data-theme="violet" onclick="setTheme('violet')">
+            <div class="swatch" style="background:linear-gradient(135deg,#a855f7,#f472b6)"></div>بنفسجي ليلي
+          </div>
+          <div class="theme-card" data-theme="amber" onclick="setTheme('amber')">
+            <div class="swatch" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)"></div>ذهبي دافئ
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">🔊 التفاعل والبيانات</h3>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <button class="btn btn-ghost btn-sm" id="btnSound" onclick="toggleSound()">الصوت: مفعّل</button>
+          <button class="btn btn-ghost btn-sm" id="btnMotion" onclick="toggleMotionBg()">الخلفية: تعمل</button>
+        </div>
+        <button class="btn btn-danger btn-sm btn-block" onclick="resetAllData()">تصفير كل البيانات</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="go('home')"><span class="ico">🏠</span><span>اليوم</span></button>
+  <button class="nav-btn" onclick="go('basics')"><span class="ico">📊</span><span>الدماغ</span></button>
+  <button class="nav-btn" onclick="go('memory')"><span class="ico">🗂️</span><span>الحفظ</span></button>
+  <button class="nav-btn" onclick="go('games')"><span class="ico">🎮</span><span>الذكاء</span></button>
+  <button class="nav-btn" onclick="go('habits')"><span class="ico">⚙️</span><span>البرمجة</span></button>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const STORAGE_KEY = 'aql_thaki_state_v3';
+
+// Micro Audio & Haptic Feedback for responsive feel
+let audioCtx = null;
+function playCue(type) {
+  if (state.sound) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      if (type === 'ok') { osc.frequency.setValueAtTime(640, now); osc.frequency.exponentialRampToValueAtTime(920, now + 0.08); gain.gain.setValueAtTime(0.08, now); }
+      else if (type === 'bad') { osc.frequency.setValueAtTime(220, now); osc.frequency.linearRampToValueAtTime(150, now + 0.12); gain.gain.setValueAtTime(0.09, now); }
+      else { osc.frequency.setValueAtTime(520, now); gain.gain.setValueAtTime(0.04, now); }
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.start(now); osc.stop(now + 0.15);
+    } catch (e) {}
+  }
+  try {
+    if (navigator.vibrate) navigator.vibrate(type === 'bad' ? 50 : (type === 'ok' ? 22 : 12));
+  } catch (e) {}
+}
+
+const REGIONS = {
+  pfc: { name:'قشرة الفص الجبهي', desc:'غرفة القيادة: التركيز، التخطيط، اتخاذ القرار، وضبط النفس.', tip:'قوّها بـ: جلسات تركيز 25 دقيقة + التبديل الذهني + ستروب.' },
+  hippo: { name:'الحُصين', desc:'يحوّل المعلومات من ذاكرة مؤقتة إلى دائمة لمنع النسيان.', tip:'قوّه بـ: النوم الكافي (7-8 ساعات) + بطاقات التكرار المتباعد.' },
+  par: { name:'الفص الجداري', desc:'يعالج الأرقام، الاتجاهات، والانتباه المكاني.', tip:'قوّه بـ: الذاكرة المكانية + أنماط الذكاء + الحساب السريع.' },
+  temp: { name:'الفص الصدغي', desc:'مرتبط باللغة والقصص وتخزين المعاني.', tip:'قوّه بـ: اشرح المعلومة بصوتك (تقنية فاينمان).' },
+  cer: { name:'المخيخ', desc:'يحوّل المهارات الصعبة لعادات تلقائية بدون مجهود.', tip:'قوّه بـ: تكرار العادة يومياً بنفس التوقيت.' },
+  occ: { name:'الفص القذالي', desc:'معالجة الصور والتخيّل البصري (مفتاح قصر الذاكرة).', tip:'قوّه بـ: نقر الأهداف السريعة + تحويل المعلومات لصور.' }
+};
+
+const LAWS = [
+  { title:'1) المرونة العصبية', tag:'الأساس', body:'كل تمرين يومي يبني ويقوّي وصلات عصبية جديدة داخل دماغك.', tip:'10 دقائق يومياً أقوى من ساعتين أسبوعياً.' },
+  { title:'2) منحنى النسيان', tag:'الحفظ', body:'بدون مراجعة ينسى الإنسان نسبة كبيرة خلال أول 24 ساعة.', tip:'راجع المعلومة بعد يوم، 3 أيام، ثم أسبوع.' },
+  { title:'3) الاسترجاع النشط', tag:'سرعة', body:'محاولة تذكّر المعلومة قبل النظر للجواب هو التمرين الحقيقي للذاكرة.', tip:'استخدم البطاقات ومولّد الفراغات.' },
+  { title:'4) النوم وتثبيت الذاكرة', tag:'ضروري', body:'النوم العميق ينقل معلومات اليوم للذاكرة طويلة المدى.', tip:'راجع أصعب 3 بطاقات قبل النوم بربع ساعة.' },
+  { title:'5) التجميع والربط', tag:'ذكاء', body:'تقسيم النصوص والأرقام لمقاطع صغيرة يضاعف سرعة الحفظ.', tip:'جرّب أداة "تجزئة نص" في قسم الحفظ.' }
+];
+
+const METHODS = [
+  { title:'قصر الذاكرة', tag:'بصري', body:'ضع كل معلومة كصورة غريبة في غرفة من بيتك، واسترجعها بالتجوال في خيالك.', tip:'كلما كانت الصورة أوضح وأغرب، كان تذكّرها أسهل.' },
+  { title:'تقنية فاينمان', tag:'فهم', body:'اشرح الفكرة بكلمات بسيطة كأنك تشرحها لطفل؛ مكان التعثّر هو ما يحتاج مراجعة.', tip:'البساطة دليل الفهم الحقيقي.' },
+  { title:'قاعدة 1 - 3 - 7 - 21', tag:'مراجعة', body:'راجع المعلومة في اليوم الأول، ثم بعد 3 أيام، ثم أسبوع، ثم 3 أسابيع.', tip:'بطاقات التطبيق تحسب التوقيت تلقائياً.' },
+  { title:'الربط بالقصة', tag:'ترسيخ', body:'اجمع عدة نقاط في قصة قصيرة واحدة بدل حفظها مفرقة.', tip:'ممتازة للقوائم والمصطلحات.' }
+];
+
+const DEFAULT_CARDS = [
+  { id:1, cat:'أساسيات الدماغ', q:'ما هي المرونة العصبية؟', a:'قدرة الدماغ على تكوين وتقوية وصلات عصبية جديدة بالتكرار.', due:0 },
+  { id:2, cat:'أساسيات الدماغ', q:'ما وظيفة الحُصين في الدماغ؟', a:'تحويل المعلومات من الذاكرة المؤقتة إلى الدائمة.', due:0 },
+  { id:3, cat:'دراسة', q:'ما هو الاسترجاع النشط؟', a:'اختبار نفسك ومحاولة تذكر المعلومة قبل النظر للجواب.', due:0 },
+  { id:4, cat:'عام', q:'كيف تكسر منحنى النسيان؟', a:'بالمراجعة المتباعدة: يوم، 3 أيام، أسبوع، 21 يوماً.', due:0 }
+];
+
+const DEFAULT_HABITS = [
+  { id:'h1', text:'شرب كوب ماء عند الاستيقاظ', done:false },
+  { id:'h2', text:'لا هاتف أول 30 دقيقة من اليوم', done:false },
+  { id:'h3', text:'10 دقائق قراءة أو تعلم مركّز', done:false },
+  { id:'h4', text:'مراجعة بطاقات الحفظ قبل النوم', done:false },
+  { id:'h5', text:'مشي أو حركة خفيفة 15 دقيقة', done:false }
+];
+
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('aql_thaki_state_v2') || localStorage.getItem('aql_thaki_state_v1');
+    if (raw) {
+      const s = JSON.parse(raw);
+      return {
+        xp: s.xp || 0, streak: s.streak || 0,
+        lastActiveDate: s.lastActiveDate || '',
+        lastResetDate: s.lastResetDate || todayStr(),
+        activeDates: s.activeDates || [],
+        missions: s.missions || { basics:false, memory:false, game:false, focus:false },
+        cards: s.cards || DEFAULT_CARDS,
+        habits: s.habits || DEFAULT_HABITS,
+        bestDigits: s.bestDigits || 0, bestGrid: s.bestGrid || 0,
+        bestStroop: s.bestStroop || 0, bestMath: s.bestMath || 0,
+        bestReact: s.bestReact || 0, bestTargets: s.bestTargets || 0,
+        bestLogic: s.bestLogic || 0, bestSwitch: s.bestSwitch || 0,
+        gamesToday: s.gamesToday || 0,
+        reviewsTotal: s.reviewsTotal || 0, focusSessions: s.focusSessions || 0,
+        goal: s.goal || '', theme: s.theme || 'default',
+        motionBg: s.motionBg !== false, sound: s.sound !== false,
+        diagSleep: s.diagSleep || 'mid', diagFocus: s.diagFocus || 'mid'
+      };
+    }
+  } catch (e) {}
+  return {
+    xp:0, streak:0, lastActiveDate:'', lastResetDate:todayStr(), activeDates:[],
+    missions:{ basics:false, memory:false, game:false, focus:false },
+    cards:DEFAULT_CARDS, habits:DEFAULT_HABITS,
+    bestDigits:0, bestGrid:0, bestStroop:0, bestMath:0, bestReact:0,
+    bestTargets:0, bestLogic:0, bestSwitch:0, gamesToday:0,
+    reviewsTotal:0, focusSessions:0, goal:'', theme:'default',
+    motionBg:true, sound:true, diagSleep:'mid', diagFocus:'mid'
+  };
+}
+
+let state = loadState();
+if (state.lastResetDate !== todayStr()) {
+  state.lastResetDate = todayStr();
+  state.missions = { basics:false, memory:false, game:false, focus:false };
+  state.habits = (state.habits || DEFAULT_HABITS).map(h => ({ ...h, done:false }));
+  state.gamesToday = 0;
+  saveState();
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
+}
+
+function markActiveAndXp(amount, missionKey, isGame) {
+  const td = todayStr();
+  if (!state.activeDates.includes(td)) {
+    state.activeDates.push(td);
+    if (state.activeDates.length > 30) state.activeDates = state.activeDates.slice(-30);
+  }
+  if (state.lastActiveDate !== td) {
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    const yStr = y.getFullYear() + '-' + String(y.getMonth()+1).padStart(2,'0') + '-' + String(y.getDate()).padStart(2,'0');
+    state.streak = (state.lastActiveDate === yStr) ? (state.streak + 1) : 1;
+    state.lastActiveDate = td;
+  }
+  state.xp += amount;
+  if (isGame) state.gamesToday = (state.gamesToday || 0) + 1;
+  if (missionKey && state.missions[missionKey] === false) state.missions[missionKey] = true;
+  saveState();
+  renderHeaderAndHome();
+  renderGameMenu();
+}
+
+function go(page) {
+  playCue('tap');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  const map = { home:0, basics:1, memory:2, games:3, habits:4 };
+  document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', i === map[page]));
+  window.scrollTo(0, 0);
+  if (page === 'memory') renderMemory();
+  if (page === 'basics') renderRadarAndLab();
+  if (page === 'games') { closeGame(); renderGameMenu(); }
+  if (page === 'home') renderHeaderAndHome();
+}
+
+function computePillars() {
+  const sleepBonus = state.diagSleep === 'high' ? 16 : (state.diagSleep === 'mid' ? 6 : -6);
+  const focusBonus = state.diagFocus === 'low' ? 15 : (state.diagFocus === 'mid' ? 5 : -6);
+  const mem = Math.min(100, Math.max(15, (state.bestDigits * 10) + (state.bestGrid * 7) + sleepBonus));
+  const att = Math.min(100, Math.max(15, (state.bestStroop * 5) + (state.bestSwitch * 5) + (state.focusSessions * 8) + focusBonus));
+  const spd = Math.min(100, Math.max(15,
+    (state.bestReact > 0 ? Math.max(10, 65 - (state.bestReact - 180) * 0.16) : 18)
+    + (state.bestTargets * 2.5) + (state.bestMath * 3)
+  ));
+  const ret = Math.min(100, Math.max(15, 18 + state.reviewsTotal * 9 + state.bestLogic * 4 + sleepBonus));
+  const habDone = state.habits.filter(h => h.done).length;
+  const habRatio = state.habits.length ? (habDone / state.habits.length) * 45 : 0;
+  const disc = Math.min(100, Math.max(15, Math.round(habRatio + state.streak * 8 + state.focusSessions * 6)));
+  return [
+    { name:'الذاكرة', val:Math.round(mem), action:'العب ذاكرة الأرقام والمكانية.' },
+    { name:'التركيز', val:Math.round(att), action:'العب التبديل الذهني أو ستروب.' },
+    { name:'السرعة', val:Math.round(spd), action:'العب نقر الأهداف السريعة أو رد الفعل.' },
+    { name:'الحفظ', val:Math.round(ret), action:'راجع البطاقات أو جرّب أنماط المنطق.' },
+    { name:'العادات', val:Math.round(disc), action:'أكمل عادتين يوميتين أو جلسة تنفس.' }
+  ];
+}
+
+function renderHeaderAndHome() {
+  const lvl = Math.floor(state.xp / 100) + 1;
+  const inLvl = state.xp % 100;
+  const titles = ['مبتدئ ذكي','باحث عن المعرفة','ذاكرة صاعدة','تركيز حديدي','عقل استراتيجي','عبقري منضبط'];
+  document.getElementById('hdrStreak').textContent = state.streak;
+  document.getElementById('hdrXp').textContent = state.xp;
+  document.getElementById('lvlBadge').textContent = `المستوى ${lvl} • ${titles[Math.min(lvl-1, titles.length-1)]}`;
+  document.getElementById('lvlBar').style.width = `${inLvl}%`;
+  document.getElementById('xpText').textContent = `${inLvl} / 100 نقطة للمستوى التالي`;
+
+  const pillars = computePillars();
+  const avg = Math.round(pillars.reduce((s,p) => s + p.val, 0) / pillars.length);
+  document.getElementById('readyScore').textContent = avg;
+  document.getElementById('readyRing').style.strokeDashoffset = 232.4 - (232.4 * avg / 100);
+
+  const weakest = [...pillars].sort((a,b) => a.val - b.val)[0];
+  document.getElementById('autoPlanBox').innerHTML =
+    `أضعف محور عندك: <strong>${weakest.name} (${weakest.val}%)</strong> — ${weakest.action}`;
+
+  document.getElementById('statDue').textContent = state.cards.filter(c => (c.due || 0) <= Date.now()).length;
+  document.getElementById('statBestReact').textContent = state.bestReact ? state.bestReact + 'ms' : '--';
+  document.getElementById('statTodayGames').textContent = state.gamesToday || 0;
+
+  const days = ['ح','ن','ث','ر','خ','ج','س'];
+  let strip = '';
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const ds = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    const hit = state.activeDates.includes(ds) || (ds === state.lastActiveDate);
+    strip += `<div class="day-dot ${hit?'hit':''}">${days[d.getDay()]}<div class="dot"></div></div>`;
+  }
+  document.getElementById('weekStrip').innerHTML = strip;
+
+  const mItems = [
+    { key:'basics', label:'اطّلع على تحليل دماغك أو درس', go:'basics' },
+    { key:'memory', label:'راجع بطاقة حفظ أو جزّئ نصاً', go:'memory' },
+    { key:'game', label:'أكمل جولة من ألعاب الذكاء', go:'games' },
+    { key:'focus', label:'سجّل عادة يومية أو جلسة تركيز', go:'habits' }
+  ];
+  document.getElementById('todayDoneText').textContent = `${mItems.filter(m => state.missions[m.key]).length} / 4`;
+  document.getElementById('missionList').innerHTML = mItems.map(m => `
+    <div class="mission-item ${state.missions[m.key]?'done':''}" onclick="go('${m.go}')">
+      <div class="mission-left">
+        <div class="check-circle">${state.missions[m.key]?'✓':''}</div>
+        <span class="mission-text">${m.label}</span>
+      </div>
+      <span style="color:var(--muted); font-size:13px;">←</span>
+    </div>
+  `).join('');
+}
+
+// BASICS
+function basicsTab(tab, btn) {
+  playCue('tap');
+  ['map','lab','laws'].forEach(t => document.getElementById('basics-' + t).style.display = (t === tab ? 'block' : 'none'));
+  if (btn) { btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+  if (tab === 'lab') renderRadarAndLab();
+}
+
+function selectRegion(id) {
+  playCue('tap');
+  const r = REGIONS[id];
+  document.getElementById('regTitle').textContent = r.name;
+  document.getElementById('regDesc').textContent = r.desc;
+  document.getElementById('regTip').textContent = r.tip;
+  document.querySelectorAll('.region-chip').forEach(ch => ch.classList.toggle('active', ch.dataset.id === id));
+  Object.keys(REGIONS).forEach(k => {
+    const el = document.getElementById('svg-' + k);
+    if (el) el.setAttribute('stroke-width', k === id ? '3.5' : '1.5');
+  });
+  if (!state.missions.basics) markActiveAndXp(5, 'basics');
+}
+
+function initBasics() {
+  const names = { pfc:'الجبهي', hippo:'الحُصين', par:'الجداري', temp:'الصدغي', cer:'المخيخ', occ:'القذالي' };
+  document.getElementById('regionChips').innerHTML = Object.keys(names).map(k =>
+    `<button class="region-chip" data-id="${k}" onclick="selectRegion('${k}')">${names[k]}</button>`
+  ).join('');
+  document.getElementById('regTitle').textContent = REGIONS.pfc.name;
+  document.getElementById('regDesc').textContent = REGIONS.pfc.desc;
+  document.getElementById('regTip').textContent = REGIONS.pfc.tip;
+  document.querySelector('.region-chip[data-id="pfc"]').classList.add('active');
+
+  document.getElementById('lawsList').innerHTML = LAWS.map((l, i) => `
+    <div class="brain-item ${i===0?'open':''}" onclick="this.classList.toggle('open'); if(!state.missions.basics){markActiveAndXp(5,'basics');}">
+      <div class="brain-head"><span>${l.title}</span><span class="tag">${l.tag}</span></div>
+      <div class="brain-body"><div>${l.body}</div><div class="tip-box">${l.tip}</div></div>
+    </div>
+  `).join('');
+
+  document.getElementById('methodsList').innerHTML = METHODS.map((l, i) => `
+    <div class="brain-item ${i===0?'open':''}" onclick="this.classList.toggle('open')">
+      <div class="brain-head"><span>${l.title}</span><span class="tag">${l.tag}</span></div>
+      <div class="brain-body"><div>${l.body}</div><div class="tip-box">${l.tip}</div></div>
+    </div>
+  `).join('');
+
+  syncDiagPills();
+}
+
+function syncDiagPills() {
+  document.querySelectorAll('#sleepChoices .choice-pill').forEach(p => p.classList.toggle('active', p.dataset.val === state.diagSleep));
+  document.querySelectorAll('#focusChoices .choice-pill').forEach(p => p.classList.toggle('active', p.dataset.val === state.diagFocus));
+}
+function setDiag(kind, val) {
+  playCue('tap');
+  if (kind === 'sleep') state.diagSleep = val;
+  else state.diagFocus = val;
+  syncDiagPills();
+  saveState();
+  renderRadarAndLab();
+  renderHeaderAndHome();
+  toast('تم تحديث التحليل');
+}
+
+function renderRadarAndLab() {
+  const pillars = computePillars();
+  const cx = 140, cy = 122, R = 80, n = pillars.length;
+  const pt = (i, r) => {
+    const a = -Math.PI/2 + i * 2 * Math.PI / n;
+    return [cx + Math.cos(a)*R*r, cy + Math.sin(a)*R*r];
+  };
+  let svg = '';
+  [0.25, 0.5, 0.75, 1].forEach(lvl => {
+    svg += `<polygon points="${pillars.map((_,i)=>pt(i,lvl).join(',')).join(' ')}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>`;
+  });
+  pillars.forEach((p, i) => {
+    const [x,y] = pt(i,1), [lx,ly] = pt(i,1.29);
+    svg += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>`;
+    svg += `<text x="${lx}" y="${ly}" font-size="11" font-weight="bold" fill="#e2e8ff" text-anchor="middle" dominant-baseline="middle">${p.name}</text>`;
+  });
+  svg += `<polygon points="${pillars.map((p,i)=>pt(i,Math.max(0.18,p.val/100)).join(',')).join(' ')}" fill="rgba(34,211,238,0.3)" stroke="#22d3ee" stroke-width="2.2"/>`;
+  pillars.forEach((p, i) => {
+    const [x,y] = pt(i, Math.max(0.18, p.val/100));
+    svg += `<circle cx="${x}" cy="${y}" r="4" fill="#fff"/>`;
+  });
+  document.getElementById('radarSvg').innerHTML = svg;
+
+  document.getElementById('pillarBars').innerHTML = pillars.map(p => `
+    <div class="pillar-row">
+      <div class="pillar-top"><span>${p.name}</span><span style="color:var(--primary-2)">${p.val}%</span></div>
+      <div class="pillar-track"><div class="pillar-fill" style="width:${p.val}%"></div></div>
+    </div>
+  `).join('');
+
+  const weakest = [...pillars].sort((a,b)=>a.val-b.val)[0];
+  const strongest = [...pillars].sort((a,b)=>b.val-a.val)[0];
+  document.getElementById('labDiagnosis').innerHTML =
+    `أقوى محور: <strong>${strongest.name} (${strongest.val}%)</strong> • الأضعف: <strong>${weakest.name} (${weakest.val}%)</strong><br>الخطوة المقترحة: ${weakest.action}`;
+}
+
+// MEMORY
+let isFlipped = false, selectedCat = 'أساسيات الدماغ';
+function memTab(tab, btn) {
+  playCue('tap');
+  ['review','cloze','add','methods'].forEach(t => document.getElementById('mem-' + t).style.display = (t === tab ? 'block' : 'none'));
+  btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (tab === 'review') renderMemory();
+}
+function pickCat(el) {
+  playCue('tap');
+  selectedCat = el.dataset.val;
+  el.parentElement.querySelectorAll('.choice-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+function renderMemory() {
+  const now = Date.now();
+  const due = state.cards.filter(c => (c.due || 0) <= now);
+  document.getElementById('dueBadge').textContent = `${due.length} مستحقة`;
+  document.getElementById('totalCardsLbl').textContent = `${state.cards.length} بطاقة`;
+
+  const area = document.getElementById('reviewArea');
+  if (due.length === 0) {
+    area.innerHTML = `<div style="text-align:center; padding:16px 8px;">
+      <div style="font-size:38px;">🎉</div>
+      <h3 style="margin:6px 0 4px;">أنهيت مراجعة اليوم!</h3>
+      <button class="btn btn-ghost btn-sm mt-1" onclick="practiceAll()">مراجعة عشوائية</button>
+    </div>`;
+  } else {
+    const c = due[0]; isFlipped = false;
+    area.innerHTML = `
+      <div class="flashcard" id="activeFlash" onclick="flipCard(${c.id})">
+        <div class="fc-cat">${esc(c.cat)}</div>
+        <div class="fc-text" id="fcText">${esc(c.q)}</div>
+        <div class="fc-hint" id="fcHint">اضغط لإظهار الجواب</div>
+      </div>
+      <div id="rateBtns" style="display:none; margin-top:10px;">
+        <div class="grid-2" style="gap:8px;">
+          <button class="btn btn-danger btn-sm" onclick="rateCard(${c.id},0)">نسيتها</button>
+          <button class="btn btn-warn btn-sm" onclick="rateCard(${c.id},1)">صعبة (يوم)</button>
+          <button class="btn btn-cyan btn-sm" onclick="rateCard(${c.id},3)">سهلة (3 أيام)</button>
+          <button class="btn btn-ok btn-sm" onclick="rateCard(${c.id},7)">ممتازة (7 أيام)</button>
+        </div>
+      </div>`;
+  }
+
+  document.getElementById('allCardsList').innerHTML = state.cards.map(c => {
+    const rem = Math.max(0, Math.ceil(((c.due || 0) - now) / 86400000));
+    return `<div class="saved-card">
+      <div><strong>${esc(c.q)}</strong><span>${esc(c.cat)} • ${rem===0?'مستحقة الآن':'بعد '+rem+' يوم'}</span></div>
+      <button class="btn btn-ghost btn-sm" style="color:#fda4af" onclick="delCard(${c.id})">حذف</button>
+    </div>`;
+  }).join('');
+}
+function flipCard(id) {
+  playCue('tap');
+  const c = state.cards.find(x => x.id === id); if (!c) return;
+  isFlipped = !isFlipped;
+  document.getElementById('activeFlash').classList.toggle('flipped', isFlipped);
+  document.getElementById('fcText').textContent = isFlipped ? c.a : c.q;
+  document.getElementById('fcHint').textContent = isFlipped ? 'قيّم تذكّرك' : 'اضغط لإظهار الجواب';
+  document.getElementById('rateBtns').style.display = isFlipped ? 'block' : 'none';
+}
+function rateCard(id, days) {
+  const c = state.cards.find(x => x.id === id); if (!c) return;
+  c.due = days === 0 ? Date.now() + 10*60*1000 : Date.now() + days*86400000;
+  state.reviewsTotal = (state.reviewsTotal || 0) + 1;
+  playCue(days === 0 ? 'bad' : 'ok');
+  markActiveAndXp(days === 0 ? 3 : 8, 'memory');
+  toast(days === 0 ? 'تعود بعد 10 دقائق' : `تراجع بعد ${days} أيام`);
+  renderMemory();
+}
+function practiceAll() { state.cards.forEach(c => c.due = 0); saveState(); renderMemory(); }
+function addCard() {
+  const q = document.getElementById('newQ').value.trim();
+  const a = document.getElementById('newA').value.trim();
+  if (!q || !a) { toast('اكتب السؤال والجواب'); return; }
+  state.cards.unshift({ id:Date.now(), cat:selectedCat, q, a, due:0 });
+  document.getElementById('newQ').value = ''; document.getElementById('newA').value = '';
+  playCue('ok'); markActiveAndXp(10, null); toast('تمت الإضافة +10'); renderMemory();
+}
+function delCard(id) { state.cards = state.cards.filter(c => c.id !== id); saveState(); renderMemory(); }
+
+function sampleCloze() {
+  document.getElementById('clozeInput').value = 'الحُصين يحوّل المعلومات من الذاكرة المؤقتة إلى الدائمة أثناء النوم. التكرار المتباعد يمنع النسيان.';
+  generateCloze();
+}
+function generateCloze() {
+  const raw = document.getElementById('clozeInput').value.trim();
+  if (raw.length < 12) { toast('اكتب جملة أطول'); return; }
+  const parts = raw.split(/[.،!\n]+/).map(s => s.trim()).filter(Boolean);
+  const stop = new Set(['في','من','إلى','على','هو','هي','التي','الذي','مع','عن','أو','ثم','عند','كل','كان','بعد']);
+  document.getElementById('clozeList').innerHTML = parts.map((sent, idx) => {
+    let masked = 0;
+    const html = sent.split(/\s+/).map(w => {
+      const clean = w.replace(/[^\u0600-\u06FFa-zA-Z0-9]/g, '');
+      if (clean.length >= 4 && !stop.has(clean) && masked < 2 && Math.random() > 0.35) {
+        masked++;
+        return `<span class="cloze-blank" data-word="${esc(w)}" onclick="playCue('tap'); this.textContent=this.dataset.word; this.classList.add('revealed');">_____</span>`;
+      }
+      return esc(w);
+    }).join(' ');
+    return `<div class="chunk-card"><strong>${idx+1}.</strong> ${html}</div>`;
+  }).join('');
+  document.getElementById('clozeResult').style.display = 'block';
+  playCue('ok'); markActiveAndXp(5, 'memory'); toast('تم إنشاء الاختبار');
+}
+function revealAllCloze() {
+  document.querySelectorAll('.cloze-blank').forEach(el => { el.textContent = el.dataset.word; el.classList.add('revealed'); });
+}
+
+// GAMES MENU & ROUTER (8 Games!)
+const GAME_DEFS = [
+  { id:'targets', ico:'🎯', name:'نقر الأهداف', sub:'سرعة تفاعل وتجنب خطأ', best:()=> (state.bestTargets||0)+' نقطة' },
+  { id:'react',   ico:'⚡', name:'رد الفعل', sub:'قياس الاستجابة بالملي ثانية', best:()=> state.bestReact ? state.bestReact+'ms' : '--' },
+  { id:'logic',   ico:'🧩', name:'أنماط الذكاء', sub:'تفكير منطقي وتوقع', best:()=> (state.bestLogic||0)+' صح' },
+  { id:'switch',  ico:'🔀', name:'التبديل الذهني', sub:'مرونة وسرعة قرار', best:()=> (state.bestSwitch||0)+' نقطة' },
+  { id:'digits',  ico:'🔢', name:'ذاكرة الأرقام', sub:'تقوية الذاكرة العاملة', best:()=> (state.bestDigits||0)+' أرقام' },
+  { id:'grid',    ico:'🟦', name:'الذاكرة المكانية', sub:'تتبع بصري مكاني', best:()=> (state.bestGrid||0)+' مربع' },
+  { id:'stroop',  ico:'🎨', name:'اختبار ستروب', sub:'ضبط الانتباه والتركيز', best:()=> (state.bestStroop||0)+' نقطة' },
+  { id:'math',    ico:'🧮', name:'الحساب السريع', sub:'سرعة معالجة رقمية', best:()=> (state.bestMath||0)+' صح' }
+];
+
+function renderGameMenu() {
+  document.getElementById('gamesTodayBadge').textContent = `${state.gamesToday||0} اليوم`;
+  document.getElementById('gameMenuGrid').innerHTML = GAME_DEFS.map(g => `
+    <div class="game-tile" onclick="openGame('${g.id}')">
+      <div class="gt-ico">${g.ico}</div>
+      <div class="gt-name">${g.name}</div>
+      <div class="gt-sub">${g.sub}</div>
+      <div class="gt-best">الأفضل: ${g.best()}</div>
+    </div>
+  `).join('');
+}
+
+function stopActiveTimers() {
+  clearInterval(tgtTimer); clearTimeout(tgtSpawn);
+  clearTimeout(rTimer);
+  clearInterval(strTimer);
+  clearInterval(swTimer);
+}
+
+function openGame(id) {
+  playCue('tap');
+  stopActiveTimers();
+  document.getElementById('gamesMenuView').style.display = 'none';
+  document.getElementById('activeGameView').style.display = 'block';
+  document.querySelectorAll('.game-panel').forEach(p => p.style.display = 'none');
+  document.getElementById('game-' + id).style.display = 'block';
+  if (id === 'targets') document.getElementById('tgtBest').textContent = state.bestTargets || 0;
+  if (id === 'react') document.getElementById('reactBest').textContent = state.bestReact ? state.bestReact + 'ms' : '--';
+  if (id === 'logic') document.getElementById('logBest').textContent = state.bestLogic || 0;
+  if (id === 'switch') document.getElementById('swBest').textContent = state.bestSwitch || 0;
+  if (id === 'digits') document.getElementById('digBest').textContent = state.bestDigits || 0;
+  if (id === 'grid') document.getElementById('gridBest').textContent = state.bestGrid || 0;
+  if (id === 'stroop') document.getElementById('strBest').textContent = state.bestStroop || 0;
+  if (id === 'math') document.getElementById('mathBest').textContent = state.bestMath || 0;
+  window.scrollTo(0, 0);
+}
+function closeGame() {
+  stopActiveTimers();
+  document.getElementById('activeGameView').style.display = 'none';
+  document.getElementById('gamesMenuView').style.display = 'block';
+  renderGameMenu();
+}
+
+// 1. Fast Target Tap
+let tgtScore = 0, tgtLeft = 20, tgtTimer = null, tgtSpawn = null, tgtActive = false;
+function startTargets() {
+  tgtScore = 0; tgtLeft = 20; tgtActive = true;
+  document.getElementById('tgtScore').textContent = 0;
+  document.getElementById('tgtTime').textContent = 20;
+  document.getElementById('tgtStartBtn').style.display = 'none';
+  document.getElementById('tgtMsg').textContent = 'اضغط الأزرق ⚡ وتجنب الأحمر ✕';
+  spawnTarget();
+  clearInterval(tgtTimer);
+  tgtTimer = setInterval(() => {
+    tgtLeft--; document.getElementById('tgtTime').textContent = tgtLeft;
+    if (tgtLeft <= 0) {
+      tgtActive = false; clearInterval(tgtTimer); clearTimeout(tgtSpawn);
+      document.getElementById('targetBox').innerHTML = '';
+      document.getElementById('tgtStartBtn').style.display = 'inline-flex';
+      if (tgtScore > (state.bestTargets || 0)) state.bestTargets = tgtScore;
+      document.getElementById('tgtBest').textContent = state.bestTargets;
+      document.getElementById('tgtMsg').textContent = `انتهى الوقت! نتيجتك: ${tgtScore}`;
+      markActiveAndXp(Math.max(5, Math.min(25, tgtScore)), 'game', true);
+      toast(`انتهت الجولة: ${tgtScore} نقطة`);
+    }
+  }, 1000);
+}
+function spawnTarget() {
+  if (!tgtActive) return;
+  const box = document.getElementById('targetBox');
+  box.innerHTML = '';
+  const isDecoy = Math.random() < 0.24;
+  const dot = document.createElement('div');
+  dot.className = 'target-dot' + (isDecoy ? ' decoy' : '');
+  dot.textContent = isDecoy ? '✕' : '⚡';
+  const maxX = Math.max(10, box.clientWidth - 62);
+  const maxY = Math.max(10, box.clientHeight - 62);
+  dot.style.left = (6 + Math.random() * maxX) + 'px';
+  dot.style.top = (6 + Math.random() * maxY) + 'px';
+  dot.onclick = () => {
+    if (!tgtActive) return;
+    if (isDecoy) { tgtScore = Math.max(0, tgtScore - 2); playCue('bad'); }
+    else { tgtScore++; playCue('ok'); }
+    document.getElementById('tgtScore').textContent = tgtScore;
+    clearTimeout(tgtSpawn);
+    spawnTarget();
+  };
+  box.appendChild(dot);
+  tgtSpawn = setTimeout(spawnTarget, isDecoy ? 950 : Math.max(680, 1250 - tgtScore * 20));
+}
+
+// 2. Reaction Time
+let rState = 'idle', rTimer = null, rStart = 0;
+function tapReact() {
+  const pad = document.getElementById('reactPad');
+  const title = document.getElementById('reactTitle');
+  const sub = document.getElementById('reactSub');
+  if (rState === 'idle' || rState === 'done') {
+    rState = 'wait'; pad.className = 'react-pad wait';
+    title.textContent = 'انتظر الأخضر...'; sub.textContent = 'لا تضغط الآن';
+    rTimer = setTimeout(() => {
+      rState = 'go'; rStart = performance.now();
+      pad.className = 'react-pad go'; title.textContent = 'اضغط الآن!'; sub.textContent = 'بسرعة!';
+    }, 1300 + Math.random() * 2400);
+  } else if (rState === 'wait') {
+    clearTimeout(rTimer); rState = 'done'; pad.className = 'react-pad';
+    playCue('bad'); title.textContent = 'مبكّر جداً!'; sub.textContent = 'اضغط لإعادة المحاولة';
+  } else if (rState === 'go') {
+    const ms = Math.round(performance.now() - rStart);
+    rState = 'done'; pad.className = 'react-pad';
+    playCue('ok'); title.textContent = ms + ' ms'; sub.textContent = 'اضغط لجولة أخرى';
+    document.getElementById('reactLast').textContent = ms + 'ms';
+    if (!state.bestReact || ms < state.bestReact) { state.bestReact = ms; toast('رقم قياسي جديد!'); }
+    document.getElementById('reactBest').textContent = state.bestReact + 'ms';
+    markActiveAndXp(8, 'game', true);
+  }
+}
+
+// 3. Logic Sequences (IQ)
+let logScore = 0, logAns = 0;
+function startLogic() {
+  document.getElementById('logStartBtn').style.display = 'none';
+  document.getElementById('logChoices').style.display = 'grid';
+  nextLogic();
+}
+function nextLogic() {
+  const type = Math.floor(Math.random() * 4);
+  let seq = [], ans = 0;
+  if (type === 0) {
+    const a = 1 + Math.floor(Math.random() * 9), d = 2 + Math.floor(Math.random() * 6);
+    seq = [a, a+d, a+2*d, a+3*d]; ans = a + 4*d;
+  } else if (type === 1) {
+    const a = 1 + Math.floor(Math.random() * 4), m = Math.random() > 0.4 ? 2 : 3;
+    seq = [a, a*m, a*m*m, a*m*m*m]; ans = a*m*m*m*m;
+  } else if (type === 2) {
+    const a = 1 + Math.floor(Math.random() * 6);
+    seq = [a, a+2, a+5, a+9]; ans = a + 14;
+  } else {
+    const a = 2 + Math.floor(Math.random() * 5), b = a + 1 + Math.floor(Math.random() * 4);
+    seq = [a, b, a+b, a+2*b]; ans = 2*a + 3*b;
+  }
+  logAns = ans;
+  document.getElementById('logSeq').textContent = seq.join(' , ') + ' , ?';
+  const opts = new Set([ans]);
+  while (opts.size < 4) {
+    const delta = (Math.floor(Math.random() * 8) + 1) * (Math.random() > 0.5 ? 1 : -1);
+    if (ans + delta > 0) opts.add(ans + delta);
+  }
+  document.getElementById('logChoices').innerHTML = Array.from(opts).sort(() => Math.random()-0.5).map(v =>
+    `<button class="btn btn-ghost" onclick="pickLogic(${v})">${v}</button>`
+  ).join('');
+}
+function pickLogic(v) {
+  if (v === logAns) {
+    logScore++; playCue('ok');
+    if (logScore > (state.bestLogic || 0)) state.bestLogic = logScore;
+    document.getElementById('logScore').textContent = logScore;
+    document.getElementById('logBest').textContent = state.bestLogic;
+    document.getElementById('logMsg').textContent = 'ذكي! صح ✅';
+    if (logScore % 2 === 0) markActiveAndXp(10, 'game', true);
+  } else {
+    playCue('bad');
+    document.getElementById('logMsg').textContent = `الصحيح كان ${logAns}`;
+    logScore = 0; document.getElementById('logScore').textContent = 0;
+  }
+  nextLogic();
+}
+
+// 4. Task Switching
+let swScore = 0, swLeft = 30, swTimer = null, swRule = 'parity', swNum = 0;
+function startSwitch() {
+  swScore = 0; swLeft = 30;
+  document.getElementById('swScore').textContent = 0;
+  document.getElementById('swTime').textContent = 30;
+  document.getElementById('swStartBtn').style.display = 'none';
+  document.getElementById('swCard').style.display = 'block';
+  document.getElementById('swBtns').style.display = 'grid';
+  nextSwitch();
+  clearInterval(swTimer);
+  swTimer = setInterval(() => {
+    swLeft--; document.getElementById('swTime').textContent = swLeft;
+    if (swLeft <= 0) {
+      clearInterval(swTimer);
+      document.getElementById('swCard').style.display = 'none';
+      document.getElementById('swBtns').style.display = 'none';
+      document.getElementById('swStartBtn').style.display = 'inline-flex';
+      if (swScore > (state.bestSwitch || 0)) state.bestSwitch = swScore;
+      document.getElementById('swBest').textContent = state.bestSwitch;
+      document.getElementById('swMsg').textContent = `انتهى الوقت! نقاطك: ${swScore}`;
+      markActiveAndXp(Math.max(5, Math.min(20, swScore * 2)), 'game', true);
+    }
+  }, 1000);
+}
+function nextSwitch() {
+  swRule = Math.random() > 0.5 ? 'parity' : 'size';
+  swNum = 1 + Math.floor(Math.random() * 9);
+  if (swNum === 5) swNum = 6;
+  const card = document.getElementById('swCard');
+  card.className = 'switch-card ' + (swRule === 'parity' ? 'rule-parity' : 'rule-size');
+  document.getElementById('swRule').textContent = swRule === 'parity' ? 'أزرق: زوجي أم فردي؟' : 'برتقالي: أكبر أم أصغر من 5؟';
+  document.getElementById('swNum').textContent = swNum;
+  document.getElementById('swBtns').innerHTML = swRule === 'parity'
+    ? `<button class="btn btn-cyan" onclick="pickSwitch('even')">زوجي</button><button class="btn btn-ghost" onclick="pickSwitch('odd')">فردي</button>`
+    : `<button class="btn btn-warn" onclick="pickSwitch('gt')">أكبر من 5</button><button class="btn btn-ghost" onclick="pickSwitch('lt')">أصغر من 5</button>`;
+}
+function pickSwitch(ans) {
+  const ok = (swRule === 'parity')
+    ? ((swNum % 2 === 0 && ans === 'even') || (swNum % 2 === 1 && ans === 'odd'))
+    : ((swNum > 5 && ans === 'gt') || (swNum < 5 && ans === 'lt'));
+  if (ok) { swScore++; playCue('ok'); } else { swScore = Math.max(0, swScore - 1); playCue('bad'); }
+  document.getElementById('swScore').textContent = swScore;
+  nextSwitch();
+}
+
+// 5. Digit Span
+let digLen = 3, digTarget = '';
+function startDigits() {
+  document.getElementById('digLen').textContent = digLen;
+  document.getElementById('digStartBtn').style.display = 'none';
+  document.getElementById('digInputWrap').style.display = 'none';
+  document.getElementById('digMsg').textContent = 'احفظ الرقم...';
+  digTarget = '';
+  for (let i = 0; i < digLen; i++) digTarget += Math.floor(Math.random() * 10);
+  document.getElementById('digDisplay').textContent = digTarget;
+  setTimeout(() => {
+    document.getElementById('digDisplay').textContent = '••••';
+    document.getElementById('digInputWrap').style.display = 'block';
+    document.getElementById('digInput').value = '';
+    document.getElementById('digInput').focus();
+    document.getElementById('digMsg').textContent = 'اكتب الرقم بالترتيب';
+  }, Math.max(1200, digLen * 480));
+}
+function checkDigits() {
+  const val = document.getElementById('digInput').value.trim();
+  if (val === digTarget) {
+    playCue('ok');
+    if (digLen > (state.bestDigits || 0)) state.bestDigits = digLen;
+    markActiveAndXp(10, 'game', true);
+    document.getElementById('digBest').textContent = state.bestDigits;
+    document.getElementById('digMsg').textContent = `صح! (${digTarget})`;
+    digLen++; toast('ذاكرة قوية +10');
+  } else {
+    playCue('bad');
+    document.getElementById('digMsg').textContent = `الصحيح كان ${digTarget}`;
+    digLen = 3;
+  }
+  document.getElementById('digLen').textContent = digLen;
+  document.getElementById('digInputWrap').style.display = 'none';
+  document.getElementById('digStartBtn').style.display = 'inline-flex';
+  document.getElementById('digStartBtn').textContent = 'الجولة التالية';
+}
+
+// 6. Visual Grid
+let gridLen = 3, gridSeq = [], userSeq = [], gridLock = true;
+function buildGrid() {
+  const g = document.getElementById('tileGrid'); g.innerHTML = '';
+  for (let i = 0; i < 9; i++) {
+    const t = document.createElement('button');
+    t.className = 'tile'; t.onclick = () => tapTile(i, t);
+    g.appendChild(t);
+  }
+}
+function startGrid() {
+  document.getElementById('gridLen').textContent = gridLen;
+  document.getElementById('gridStartBtn').style.display = 'none';
+  document.getElementById('gridMsg').textContent = 'راقب الترتيب...';
+  gridLock = true; userSeq = []; gridSeq = [];
+  for (let i = 0; i < gridLen; i++) gridSeq.push(Math.floor(Math.random() * 9));
+  const tiles = document.querySelectorAll('#tileGrid .tile');
+  gridSeq.forEach((idx, step) => {
+    setTimeout(() => { tiles[idx].classList.add('lit'); playCue('tap'); }, step * 650 + 250);
+    setTimeout(() => tiles[idx].classList.remove('lit'), step * 650 + 580);
+  });
+  setTimeout(() => { gridLock = false; document.getElementById('gridMsg').textContent = 'اضغط نفس الترتيب'; }, gridSeq.length * 650 + 350);
+}
+function tapTile(i, el) {
+  if (gridLock) return;
+  if (gridSeq[userSeq.length] === i) {
+    playCue('tap'); el.classList.add('ok'); setTimeout(() => el.classList.remove('ok'), 200);
+    userSeq.push(i);
+    if (userSeq.length === gridSeq.length) {
+      gridLock = true; playCue('ok');
+      if (gridLen > (state.bestGrid || 0)) state.bestGrid = gridLen;
+      markActiveAndXp(10, 'game', true);
+      document.getElementById('gridBest').textContent = state.bestGrid;
+      document.getElementById('gridMsg').textContent = 'ممتاز! +10';
+      gridLen = Math.min(9, gridLen + 1);
+      document.getElementById('gridStartBtn').style.display = 'inline-flex';
+      document.getElementById('gridStartBtn').textContent = 'المستوى التالي';
+    }
+  } else {
+    gridLock = true; playCue('bad'); el.classList.add('bad'); setTimeout(() => el.classList.remove('bad'), 320);
+    document.getElementById('gridMsg').textContent = 'ترتيب خاطئ!';
+    gridLen = 3; document.getElementById('gridStartBtn').style.display = 'inline-flex';
+    document.getElementById('gridStartBtn').textContent = 'أعد المحاولة';
+  }
+}
+
+// 7. Stroop
+const COLORS = [
+  { name:'أحمر', hex:'#f43f5e' }, { name:'أزرق', hex:'#38bdf8' },
+  { name:'أخضر', hex:'#10b981' }, { name:'أصفر', hex:'#facc15' }
+];
+let strScore = 0, strTimer = null, strLeft = 30, strAns = '';
+function startStroop() {
+  strScore = 0; strLeft = 30;
+  document.getElementById('strScore').textContent = 0;
+  document.getElementById('strTime').textContent = 30;
+  document.getElementById('strStartBtn').style.display = 'none';
+  document.getElementById('strBtns').style.display = 'grid';
+  document.getElementById('strBtns').innerHTML = COLORS.map(c =>
+    `<button class="btn" style="background:${c.hex}; color:#06131f;" onclick="pickStroop('${c.name}')">${c.name}</button>`
+  ).join('');
+  nextStroop();
+  clearInterval(strTimer);
+  strTimer = setInterval(() => {
+    strLeft--; document.getElementById('strTime').textContent = strLeft;
+    if (strLeft <= 0) {
+      clearInterval(strTimer);
+      document.getElementById('strBtns').style.display = 'none';
+      document.getElementById('strStartBtn').style.display = 'inline-flex';
+      document.getElementById('strWord').textContent = 'انتهى الوقت!';
+      document.getElementById('strWord').style.color = '#fff';
+      if (strScore > (state.bestStroop || 0)) state.bestStroop = strScore;
+      document.getElementById('strBest').textContent = state.bestStroop;
+      document.getElementById('strMsg').textContent = `نتيجتك: ${strScore}`;
+      markActiveAndXp(Math.max(4, Math.min(20, strScore * 2)), 'game', true);
+    }
+  }, 1000);
+}
+function nextStroop() {
+  const wObj = COLORS[Math.floor(Math.random()*COLORS.length)];
+  const iObj = COLORS[Math.floor(Math.random()*COLORS.length)];
+  strAns = iObj.name;
+  const w = document.getElementById('strWord');
+  w.textContent = wObj.name; w.style.color = iObj.hex;
+}
+function pickStroop(name) {
+  if (name === strAns) { strScore++; playCue('ok'); document.getElementById('strScore').textContent = strScore; }
+  else playCue('bad');
+  nextStroop();
+}
+
+// 8. Mental Math
+let mathScore = 0, mathAns = 0;
+function startMath() {
+  document.getElementById('mathStartBtn').style.display = 'none';
+  document.getElementById('mathChoices').style.display = 'grid';
+  nextMath();
+}
+function nextMath() {
+  const a = 5 + Math.floor(Math.random()*25), b = 3 + Math.floor(Math.random()*20);
+  const op = Math.random() > 0.4 ? '+' : '-';
+  mathAns = op === '+' ? a + b : Math.max(a,b) - Math.min(a,b);
+  document.getElementById('mathQ').textContent = op === '+' ? `${a} + ${b}` : `${Math.max(a,b)} - ${Math.min(a,b)}`;
+  const opts = new Set([mathAns]);
+  while (opts.size < 4) {
+    const d = (Math.floor(Math.random()*9)+1) * (Math.random()>0.5?1:-1);
+    if (mathAns + d >= 0) opts.add(mathAns + d);
+  }
+  document.getElementById('mathChoices').innerHTML = Array.from(opts).sort(() => Math.random()-0.5).map(v =>
+    `<button class="btn btn-ghost" onclick="pickMath(${v})">${v}</button>`
+  ).join('');
+}
+function pickMath(v) {
+  if (v === mathAns) {
+    mathScore++; playCue('ok');
+    if (mathScore > (state.bestMath || 0)) state.bestMath = mathScore;
+    document.getElementById('mathScore').textContent = mathScore;
+    document.getElementById('mathBest').textContent = state.bestMath;
+    document.getElementById('mathMsg').textContent = 'صح!';
+    if (mathScore % 3 === 0) markActiveAndXp(6, 'game', true);
+  } else {
+    playCue('bad');
+    document.getElementById('mathMsg').textContent = `الصحيح كان ${mathAns}`;
+    mathScore = 0; document.getElementById('mathScore').textContent = 0;
+  }
+  nextMath();
+}
+
+// HABITS & SETTINGS
+function habTab(tab, btn) {
+  playCue('tap');
+  ['focus','list','theme'].forEach(t => document.getElementById('hab-' + t).style.display = (t === tab ? 'block' : 'none'));
+  btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+let timerSeconds = 25*60, timerDefault = 25*60, timerInt = null;
+function fmtTime(s) { return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+function setTimer(m) {
+  playCue('tap'); clearInterval(timerInt); timerInt = null;
+  timerDefault = m*60; timerSeconds = timerDefault;
+  document.getElementById('timerDisplay').textContent = fmtTime(timerSeconds);
+  document.getElementById('timerToggleBtn').textContent = 'ابدأ';
+  document.getElementById('timerStatus').textContent = `جلسة ${m} دقيقة`;
+}
+function toggleTimer() {
+  playCue('tap');
+  if (timerInt) {
+    clearInterval(timerInt); timerInt = null;
+    document.getElementById('timerToggleBtn').textContent = 'متابعة';
+    document.getElementById('timerStatus').textContent = 'متوقف مؤقتاً';
+  } else {
+    document.getElementById('timerToggleBtn').textContent = 'إيقاف مؤقت';
+    document.getElementById('timerStatus').textContent = 'ركّز الآن...';
+    timerInt = setInterval(() => {
+      timerSeconds--; document.getElementById('timerDisplay').textContent = fmtTime(timerSeconds);
+      if (timerSeconds <= 0) {
+        clearInterval(timerInt); timerInt = null;
+        state.focusSessions = (state.focusSessions || 0) + 1;
+        playCue('ok'); markActiveAndXp(20, 'focus');
+        document.getElementById('timerStatus').textContent = 'أنهيت الجلسة!';
+        document.getElementById('timerToggleBtn').textContent = 'ابدأ';
+        toast('جلسة تركيز مكتملة +20'); timerSeconds = timerDefault;
+      }
+    }, 1000);
+  }
+}
+function resetTimer() {
+  clearInterval(timerInt); timerInt = null; timerSeconds = timerDefault;
+  document.getElementById('timerDisplay').textContent = fmtTime(timerSeconds);
+  document.getElementById('timerToggleBtn').textContent = 'ابدأ';
+  document.getElementById('timerStatus').textContent = 'جاهز للتركيز';
+}
+
+let breathInt = null, breathStep = 0, breathTick = 4;
+const bPhases = [
+  { label:'شهيق عميق...', expand:true }, { label:'احبس النفس...', expand:true },
+  { label:'زفير هادئ...', expand:false }, { label:'استرخاء...', expand:false }
+];
+function toggleBreath() {
+  playCue('tap');
+  const btn = document.getElementById('breathBtn'), orb = document.getElementById('breathOrb'), ph = document.getElementById('breathPhase');
+  if (breathInt) {
+    clearInterval(breathInt); breathInt = null;
+    orb.classList.remove('expand'); orb.textContent = '4';
+    ph.textContent = 'اضغط ابدأ للتنفس'; btn.textContent = 'ابدأ جلسة تنفس'; return;
+  }
+  breathStep = 0; breathTick = 4; btn.textContent = 'إيقاف الجلسة';
+  const apply = () => { ph.textContent = bPhases[breathStep].label; orb.classList.toggle('expand', bPhases[breathStep].expand); orb.textContent = breathTick; };
+  apply();
+  breathInt = setInterval(() => {
+    breathTick--;
+    if (breathTick <= 0) { breathStep = (breathStep + 1) % 4; breathTick = 4; if (breathStep === 0) markActiveAndXp(5, 'focus'); }
+    apply();
+  }, 1000);
+}
+
+function renderHabits() {
+  document.getElementById('habitList').innerHTML = state.habits.map((h, i) => `
+    <div class="mission-item ${h.done?'done':''}" onclick="toggleHabit(${i})">
+      <div class="mission-left"><div class="check-circle">${h.done?'✓':''}</div><span class="mission-text">${esc(h.text)}</span></div>
+      <button class="btn btn-ghost btn-sm" style="padding:3px 8px; color:#fda4af" onclick="event.stopPropagation(); delHabit(${i})">×</button>
+    </div>
+  `).join('');
+  document.getElementById('goalInput').value = state.goal || '';
+}
+function toggleHabit(i) {
+  state.habits[i].done = !state.habits[i].done;
+  if (state.habits[i].done) { playCue('ok'); markActiveAndXp(5, 'focus'); toast('عادة مسجّلة +5'); }
+  else { playCue('tap'); saveState(); }
+  renderHabits();
+}
+function addHabit() {
+  const inp = document.getElementById('newHabitInput'), txt = inp.value.trim(); if (!txt) return;
+  state.habits.push({ id:'h'+Date.now(), text:txt, done:false }); inp.value = ''; playCue('ok'); saveState(); renderHabits();
+}
+function delHabit(i) { state.habits.splice(i,1); saveState(); renderHabits(); }
+function saveGoal() { state.goal = document.getElementById('goalInput').value.trim(); playCue('ok'); saveState(); toast('تم حفظ الهدف'); }
+
+function setTheme(name) {
+  playCue('tap'); state.theme = name;
+  document.body.className = name === 'default' ? '' : 'theme-' + name;
+  document.querySelectorAll('.theme-card').forEach(c => c.classList.toggle('active', c.dataset.theme === name));
+  saveState();
+}
+function toggleSound() {
+  state.sound = !state.sound;
+  document.getElementById('btnSound').textContent = 'الصوت: ' + (state.sound ? 'مفعّل' : 'موقوف');
+  saveState(); if (state.sound) playCue('ok');
+}
+function toggleMotionBg() {
+  state.motionBg = !state.motionBg;
+  document.getElementById('neuralBg').style.display = state.motionBg ? 'block' : 'none';
+  document.getElementById('btnMotion').textContent = 'الخلفية: ' + (state.motionBg ? 'تعمل' : 'متوقفة');
+  saveState();
+}
+function resetAllData() {
+  if (!confirm('متأكد من تصفير كل البيانات؟')) return;
+  localStorage.removeItem(STORAGE_KEY); location.reload();
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Neural Background Canvas
+(function initCanvas() {
+  const canvas = document.getElementById('neuralBg'), ctx = canvas.getContext('2d');
+  let W, H, nodes = [];
+  const resize = () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; };
+  window.addEventListener('resize', resize); resize();
+  for (let i = 0; i < 24; i++) nodes.push({ x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-0.5)*0.32, vy:(Math.random()-0.5)*0.32, r:1.4+Math.random()*1.8 });
+  function draw() {
+    if (state.motionBg) {
+      ctx.clearRect(0, 0, W, H);
+      const cs = getComputedStyle(document.body);
+      const c1 = cs.getPropertyValue('--node-color').trim() || '99,102,241';
+      const c2 = cs.getPropertyValue('--node-color-2').trim() || '34,211,238';
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i]; a.x += a.vx; a.y += a.vy;
+        if (a.x < 0 || a.x > W) a.vx *= -1;
+        if (a.y < 0 || a.y > H) a.vy *= -1;
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j], dx = a.x-b.x, dy = a.y-b.y, dist = Math.sqrt(dx*dx+dy*dy);
+          if (dist < 125) {
+            ctx.strokeStyle = `rgba(${c2}, ${(1-dist/125)*0.2})`;
+            ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = `rgba(${c1}, 0.62)`; ctx.beginPath(); ctx.arc(a.x,a.y,a.r,0,Math.PI*2); ctx.fill();
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+
+const SMART_TIPS = [
+  'الاسترجاع النشط: حاول تتذكر المعلومة من راسك قبل ما تقلب البطاقة — هذا يثبّتها أضعاف القراءة العادية.',
+  'قاعدة 1-3-7: راجع أي معلومة مهمة بعد يوم، ثم بعد 3 أيام، ثم أسبوع عشان تكسر منحنى النسيان.',
+  'النوم العميق هو "حفظ تلقائي" للدماغ: راجع أصعب بطاقتين قبل النوم بربع ساعة وابتعد عن الشاشة بعدها.',
+  'سرعة الاستجابة تتحسن مع شرب كوب ماء ومشي خفيف 10 دقائق قبل اللعب أو المذاكرة.',
+  'تقنية فاينمان: إذا بدك تفهم وتحفظ موضوع بسرعة، اشرحه بكلمات بسيطة كأنك تشرحه لصديقك.',
+  'قصر الذاكرة: اربط المعلومات الجافة بصور غريبة ومضحكة داخل غرف بيتك عشان ما تنساها.',
+  'التركيز المتقطع بالهاتف يضعف الذاكرة العاملة؛ أغلق الإشعارات وجرّب مؤقت 15 أو 25 دقيقة فقط.',
+  'برمجة العادات: لا تبدأ بعشر عادات؛ ثبّت عادة صغيرة واحدة يومياً لمدة 14 يوماً ثم أضف غيرها.',
+  'التنفس 4-4-4-4 لمدة دقيقة قبل أي اختبار أو حفظ يهدّئ التوتر ويفتح تركيز الفص الجبهي.',
+  'التجميع (Chunking): قسّم الأرقام والنصوص الطويلة لقطع صغيرة — الذاكرة تحفظ المجموعات أسرع بكثير.'
+];
+let currentTipIdx = new Date().getDate() % SMART_TIPS.length;
+function renderSmartTip() {
+  const el = document.getElementById('smartTipText');
+  if (el) el.textContent = SMART_TIPS[currentTipIdx];
+}
+function nextTip() {
+  playCue('tap');
+  currentTipIdx = (currentTipIdx + 1) % SMART_TIPS.length;
+  renderSmartTip();
+}
+
+// Called by Android hardware/gesture back button
+window.handleAppBack = function() {
+  const activeGame = document.getElementById('activeGameView');
+  if (activeGame && activeGame.style.display === 'block') {
+    closeGame();
+    return true;
+  }
+  const homePage = document.getElementById('page-home');
+  if (homePage && !homePage.classList.contains('active')) {
+    go('home');
+    return true;
+  }
+  return false;
+};
+
+// Init
+setTheme(state.theme || 'default');
+document.getElementById('neuralBg').style.display = state.motionBg ? 'block' : 'none';
+document.getElementById('btnSound').textContent = 'الصوت: ' + (state.sound ? 'مفعّل' : 'موقوف');
+document.getElementById('btnMotion').textContent = 'الخلفية: ' + (state.motionBg ? 'تعمل' : 'متوقفة');
+initBasics();
+buildGrid();
+renderHabits();
+renderHeaderAndHome();
+renderMemory();
+renderGameMenu();
+renderSmartTip();
+</script>
+</body>
+</html>
