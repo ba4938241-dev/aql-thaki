@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>عقل ذكي — تدريب الدماغ والذاكرة</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --bg2: #111830;
+    --card: #151d38;
+    --card2: #1c2647;
+    --border: rgba(148, 163, 255, 0.16);
+    --text: #f1f5ff;
+    --muted: #9aa7cc;
+    --primary: #6366f1;
+    --primary-2: #22d3ee;
+    --accent: #a855f7;
+    --ok: #10b981;
+    --warn: #f59e0b;
+    --danger: #f43f5e;
+    --radius: 18px;
+    --nav-h: 70px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: radial-gradient(circle at 10% 0%, #1a2352 0%, var(--bg) 52%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body { padding-bottom: calc(var(--nav-h) + 20px); }
+
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(11, 16, 32, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-icon {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+    font-size: 20px;
+  }
+  .brand h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.2px; }
+  .brand p { margin: 0; font-size: 11px; color: var(--muted); }
+  .stats-pill {
+    display: flex; gap: 8px; align-items: center;
+  }
+  .pill {
+    background: var(--card2); border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; gap: 4px;
+  }
+
+  /* Container */
+  .container { max-width: 720px; margin: 0 auto; padding: 14px 14px 0; }
+  .page { display: none; animation: fadeIn 0.22s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards */
+  .card {
+    background: linear-gradient(180deg, rgba(28,38,71,0.9), rgba(21,29,56,0.95));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 13px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  }
+  .card-title { margin: 0 0 8px; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .muted { color: var(--muted); font-size: 13px; line-height: 1.65; margin: 0; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #312e81 0%, #1e1b4b 45%, #0f172a 100%);
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; left: -30px; top: -30px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(34,211,238,0.28), transparent 70%);
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .level-badge {
+    display: inline-block; background: rgba(34,211,238,0.16);
+    color: #67e8f9; border: 1px solid rgba(34,211,238,0.35);
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 6px;
+  }
+  .progress-wrap {
+    margin-top: 14px; background: rgba(255,255,255,0.08);
+    height: 10px; border-radius: 999px; overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--primary-2));
+    border-radius: 999px; transition: width 0.4s ease;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat-box {
+    background: rgba(11,16,32,0.55); border: 1px solid var(--border);
+    border-radius: 14px; padding: 12px; text-align: center;
+  }
+  .stat-num { font-size: 20px; font-weight: 900; color: #fff; }
+  .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* Buttons */
+  .btn {
+    border: none; cursor: pointer; font-family: inherit; font-weight: 800;
+    border-radius: 13px; padding: 11px 16px; font-size: 14px;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff; box-shadow: 0 6px 18px rgba(99,102,241,0.35);
+  }
+  .btn-cyan { background: linear-gradient(135deg, #0891b2, #22d3ee); color: #06131f; }
+  .btn-ok { background: var(--ok); color: #052e20; }
+  .btn-warn { background: var(--warn); color: #2b1802; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-ghost {
+    background: rgba(255,255,255,0.07); color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 10px; }
+  .btn-block { width: 100%; }
+
+  /* Daily mission */
+  .mission-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 12px; border-radius: 13px;
+    background: rgba(11,16,32,0.45); border: 1px solid var(--border);
+    margin-bottom: 8px; cursor: pointer;
+  }
+  .mission-item:last-child { margin-bottom: 0; }
+  .mission-left { display: flex; align-items: center; gap: 10px; }
+  .check-circle {
+    width: 24px; height: 24px; border-radius: 50%;
+    border: 2px solid var(--muted); display: flex; align-items: center; justify-content: center;
+    font-size: 13px; flex-shrink: 0; transition: all 0.2s;
+  }
+  .mission-item.done .check-circle {
+    background: var(--ok); border-color: var(--ok); color: #052e20; font-weight: 900;
+  }
+  .mission-item.done .mission-text { text-decoration: line-through; color: var(--muted); }
+  .mission-text { font-size: 14px; font-weight: 700; }
+
+  /* Segmented Tabs */
+  .seg-tabs {
+    display: flex; gap: 6px; background: rgba(11,16,32,0.7);
+    border: 1px solid var(--border); padding: 5px; border-radius: 14px;
+    margin-bottom: 13px;
+  }
+  .seg-btn {
+    flex: 1; border: none; background: transparent; color: var(--muted);
+    font-family: inherit; font-weight: 800; font-size: 13px;
+    padding: 9px 6px; border-radius: 10px; cursor: pointer; transition: 0.18s;
+  }
+  .seg-btn.active { background: var(--primary); color: #fff; }
+
+  /* Accordion cards for Brain Basics */
+  .brain-item {
+    background: rgba(11,16,32,0.5); border: 1px solid var(--border);
+    border-radius: 14px; margin-bottom: 9px; overflow: hidden;
+  }
+  .brain-head {
+    padding: 13px 14px; display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; font-weight: 800; font-size: 14px;
+  }
+  .brain-head .tag {
+    font-size: 11px; padding: 3px 8px; border-radius: 999px;
+    background: rgba(99,102,241,0.2); color: #c7d2fe; font-weight: 700;
+  }
+  .brain-body {
+    display: none; padding: 0 14px 14px; border-top: 1px solid rgba(255,255,255,0.06);
+    font-size: 13px; line-height: 1.75; color: #d8e1fb;
+  }
+  .brain-item.open .brain-body { display: block; padding-top: 11px; }
+  .tip-box {
+    margin-top: 9px; padding: 9px 11px; border-radius: 10px;
+    background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3);
+    color: #a7f3d0; font-size: 12.5px;
+  }
+
+  /* Brain SVG diagram */
+  .brain-svg-wrap {
+    text-align: center; padding: 6px 0 4px;
+  }
+  .region-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    margin: 3px; cursor: pointer; color: var(--text);
+  }
+  .region-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  /* Flashcard */
+  .flash-wrap { perspective: 1000px; margin: 8px 0 12px; }
+  .flashcard {
+    min-height: 185px; border-radius: 18px;
+    background: linear-gradient(145deg, #1e2952, #121a35);
+    border: 1.5px solid rgba(99,102,241,0.4);
+    padding: 20px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    cursor: pointer; transition: transform 0.25s ease, border-color 0.2s;
+  }
+  .flashcard.flipped { border-color: rgba(34,211,238,0.65); background: linear-gradient(145deg, #0f2f45, #121a35); }
+  .fc-cat { font-size: 11px; color: #67e8f9; background: rgba(34,211,238,0.12); padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; font-weight: 700; }
+  .fc-text { font-size: 18px; font-weight: 800; line-height: 1.55; }
+  .fc-hint { font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+  /* Inputs */
+  input, textarea, select {
+    width: 100%; background: rgba(11,16,32,0.85); color: var(--text);
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 11px 12px; font-family: inherit; font-size: 14px;
+    outline: none; margin-bottom: 9px;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--primary-2); }
+  label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+
+  /* Games */
+  .game-arena {
+    background: rgba(11,16,32,0.75); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px; text-align: center; margin-top: 10px;
+  }
+  .big-display {
+    font-size: 36px; font-weight: 900; letter-spacing: 5px;
+    color: var(--primary-2); margin: 16px 0; direction: ltr;
+  }
+  .tile-grid {
+    display: grid; gap: 8px; max-width: 260px; margin: 14px auto;
+  }
+  .tile {
+    aspect-ratio: 1; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--card2); cursor: pointer; transition: 0.14s;
+  }
+  .tile.lit { background: linear-gradient(135deg, var(--primary-2), var(--primary)); box-shadow: 0 0 18px rgba(34,211,238,0.65); border-color: #fff; }
+  .tile.ok { background: var(--ok); }
+  .tile.bad { background: var(--danger); }
+
+  .stroop-word {
+    font-size: 40px; font-weight: 900; margin: 14px 0 18px;
+  }
+  .stroop-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+  /* Timer */
+  .timer-circle {
+    width: 170px; height: 170px; border-radius: 50%; margin: 10px auto 14px;
+    border: 8px solid rgba(99,102,241,0.22);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle, rgba(99,102,241,0.12), rgba(11,16,32,0.85));
+  }
+  .timer-num { font-size: 38px; font-weight: 900; direction: ltr; }
+  .timer-lbl { font-size: 12px; color: var(--muted); }
+
+  /* Card list item */
+  .saved-card {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    padding: 11px; border-radius: 12px; background: rgba(11,16,32,0.5);
+    border: 1px solid var(--border); margin-bottom: 8px;
+  }
+  .saved-card strong { font-size: 13.5px; display: block; margin-bottom: 3px; }
+  .saved-card span { font-size: 12px; color: var(--muted); }
+
+  /* Bottom Nav */
+  .nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+    height: var(--nav-h);
+    background: rgba(11, 16, 32, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-around; align-items: center;
+    padding: 0 4px 6px;
+  }
+  .nav-btn {
+    background: none; border: none; color: var(--muted); font-family: inherit;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 11px; font-weight: 700; padding: 6px 8px; border-radius: 12px;
+    cursor: pointer; flex: 1; transition: 0.16s;
+  }
+  .nav-btn .ico { font-size: 20px; line-height: 1; }
+  .nav-btn.active { color: #fff; background: rgba(99,102,241,0.22); }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #10b981; color: #052e20; font-weight: 800; font-size: 13px;
+    padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: all 0.25s ease; z-index: 50; box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .mt-1 { margin-top: 6px; }
+  .mt-2 { margin-top: 12px; }
+  .mb-0 { margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">🧠</div>
+    <div>
+      <h1>عقل ذكي</h1>
+      <p>تحسين الذكاء • الذاكرة • برمجة الدماغ</p>
+    </div>
+  </div>
+  <div class="stats-pill">
+    <div class="pill">🔥 <span id="hdrStreak">0</span></div>
+    <div class="pill">⚡ <span id="hdrXp">0</span></div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- PAGE 1: HOME -->
+  <section id="page-home" class="page active">
+    <div class="card hero">
+      <div class="hero-top">
+        <div>
+          <span class="level-badge" id="lvlBadge">المستوى 1 • مبتدئ ذكي</span>
+          <h2 style="margin:0; font-size:20px;">خطة عقلك لليوم</h2>
+          <p class="muted" style="margin-top:4px; color:#cbd5f5;">كل تمرين صغير اليوم يبني روابط عصبية أقوى لبكرة.</p>
+        </div>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="lvlBar"></div></div>
+      <div class="row-between mt-1" style="font-size:11.5px; color:#cbd5f5;">
+        <span id="xpText">0 / 100 نقطة للمستوى التالي</span>
+        <span id="todayDoneText">0 / 4 مهام اليوم</span>
+      </div>
+      <div class="grid-3 mt-2">
+        <div class="stat-box">
+          <div class="stat-num" id="statDue">0</div>
+          <div class="stat-lbl">بطاقات للمراجعة</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statBestNum">0</div>
+          <div class="stat-lbl">أطول سلسلة أرقام</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statFocus">0</div>
+          <div class="stat-lbl">جلسات تركيز</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">✅ مهام اليوم الأساسية</h3>
+      <div id="missionList"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">🚀 وصول سريع</h3>
+      <div class="grid-2">
+        <button class="btn btn-primary" onclick="go('memory')">🗂️ مراجعة الحفظ</button>
+        <button class="btn btn-cyan" onclick="go('games')">🎮 تدريب الذكاء</button>
+        <button class="btn btn-ghost" onclick="go('basics')">🔬 أساسيات الدماغ</button>
+        <button class="btn btn-ghost" onclick="go('habits')">⚙️ برمجة العادات</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">💡 قاعدة ذهبية لليوم</h3>
+      <p class="muted" id="dailyTip"></p>
+    </div>
+  </section>
+
+  <!-- PAGE 2: BRAIN BASICS -->
+  <section id="page-basics" class="page">
+    <div class="card">
+      <h2 class="card-title">🔬 خريطة أساسيات الدماغ</h2>
+      <p class="muted">اضغط على أي جزء عشان تعرف شو وظيفته وكيف تفعّله وتقويه.</p>
+      <div class="brain-svg-wrap">
+        <svg viewBox="0 0 320 190" width="100%" style="max-width:320px;">
+          <defs>
+            <linearGradient id="bgBrain" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#312e81" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#0e7490" stop-opacity="0.5"/>
+            </linearGradient>
+          </defs>
+          <!-- Outer brain silhouette -->
+          <path d="M55,105 C42,68 72,30 120,26 C148,14 195,18 220,38 C258,42 278,74 268,108 C262,130 238,142 215,140 C200,156 172,162 150,152 C142,168 122,175 110,165 C106,150 96,144 82,140 C62,136 58,122 55,105 Z" fill="url(#bgBrain)" stroke="rgba(165,180,252,0.55)" stroke-width="2"/>
+          <!-- Regions -->
+          <circle id="svg-pfc" cx="222" cy="78" r="24" fill="rgba(99,102,241,0.55)" stroke="#a5b4fc" stroke-width="1.5" style="cursor:pointer" onclick="selectRegion('pfc')"/>
+          <text x="222" y="82" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold" pointer-events="none">الجبهي</text>
+
+          <circle id="svg-hippo" cx="152" cy="108" r="21" fill="rgba(34,211,238,0.5)" stroke="#67e8f9" stroke-width="1.5" style="cursor:pointer" onclick="selectRegion('hippo')"/>
+          <text x="152" y="112" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold" pointer-events="none">الحُصين</text>
+
+          <circle id="svg-par" cx="148" cy="54" r="20" fill="rgba(168,85,247,0.5)" stroke="#d8b4fe" stroke-width="1.5" style="cursor:pointer" onclick="selectRegion('par')"/>
+          <text x="148" y="58" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold" pointer-events="none">الجداري</text>
+
+          <circle id="svg-temp" cx="192" cy="120" r="18" fill="rgba(245,158,11,0.5)" stroke="#fcd34d" stroke-width="1.5" style="cursor:pointer" onclick="selectRegion('temp')"/>
+          <text x="192" y="124" font-size="9" fill="#fff" text-anchor="middle" font-weight="bold" pointer-events="none">الصدغي</text>
+
+          <circle id="svg-cer" cx="96" cy="122" r="19" fill="rgba(16,185,129,0.5)" stroke="#6ee7b7" stroke-width="1.5" style="cursor:pointer" onclick="selectRegion('cer')"/>
+          <text x="96" y="126" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold" pointer-events="none">المخيخ</text>
+
+          <circle id="svg-occ" cx="84" cy="78" r="19" fill="rgba(244,63,94,0.48)" stroke="#fda4af" stroke-width="1.5" style="cursor:pointer" onclick="selectRegion('occ')"/>
+          <text x="84" y="82" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="bold" pointer-events="none">القذالي</text>
+        </svg>
+      </div>
+      <div id="regionChips" style="text-align:center;"></div>
+      <div class="card mt-2 mb-0" style="background:rgba(11,16,32,0.75); border-color:rgba(34,211,238,0.35);">
+        <h3 class="card-title" id="regTitle" style="color:#67e8f9;"></h3>
+        <p class="muted" id="regDesc"></p>
+        <div class="tip-box" id="regTip"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">📖 قوانين عمل الدماغ وعدم النسيان</h2>
+      <p class="muted" style="margin-bottom:10px;">اضغط على أي قانون عشان يفتح الشرح المختصر وطريقة التطبيق.</p>
+      <div id="lawsList"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: MEMORY & SPACED REPETITION -->
+  <section id="page-memory" class="page">
+    <div class="seg-tabs">
+      <button class="seg-btn active" onclick="memTab('review', this)">مراجعة اليوم</button>
+      <button class="seg-btn" onclick="memTab('add', this)">إضافة بطاقة</button>
+      <button class="seg-btn" onclick="memTab('methods', this)">طرق الحفظ</button>
+    </div>
+
+    <div id="mem-review">
+      <div class="card">
+        <div class="row-between">
+          <h2 class="card-title mb-0">🗂️ بطاقات التكرار المتباعد</h2>
+          <span class="pill" id="dueBadge">0 مستحقة</span>
+        </div>
+        <div id="reviewArea" class="mt-2"></div>
+      </div>
+      <div class="card">
+        <div class="row-between">
+          <h3 class="card-title mb-0">كل البطاقات المحفوظة</h3>
+          <span class="muted" id="totalCardsLbl"></span>
+        </div>
+        <div id="allCardsList" class="mt-2"></div>
+      </div>
+    </div>
+
+    <div id="mem-add" style="display:none;">
+      <div class="card">
+        <h2 class="card-title">➕ أضف معلومة بدك تثبتها للأبد</h2>
+        <label>التصنيف</label>
+        <select id="newCat">
+          <option value="أساسيات الدماغ">أساسيات الدماغ</option>
+          <option value="دراسة وعلم">دراسة وعلم</option>
+          <option value="لغات ومفردات">لغات ومفردات</option>
+          <option value="عمل ومهارات">عمل ومهارات</option>
+          <option value="عام">عام</option>
+        </select>
+        <label>السؤال أو المعلومة (الوجه الأول)</label>
+        <textarea id="newQ" rows="2" placeholder="مثال: شو أفضل وقت لمراجعة المعلومات عشان ما أنساها؟"></textarea>
+        <label>الجواب (الوجه الثاني)</label>
+        <textarea id="newA" rows="3" placeholder="مثال: بعد ساعة، ثم بعد يوم، ثم بعد 3 أيام، ثم أسبوع."></textarea>
+        <button class="btn btn-primary btn-block" onclick="addCard()">حفظ البطاقة (+10 نقاط)</button>
+      </div>
+    </div>
+
+    <div id="mem-methods" style="display:none;">
+      <div class="card">
+        <h2 class="card-title">🧩 أقوى 4 طرق ضد النسيان</h2>
+        <div id="methodsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: BRAIN GAMES -->
+  <section id="page-games" class="page">
+    <div class="seg-tabs">
+      <button class="seg-btn active" onclick="gameTab('digits', this)">الأرقام</button>
+      <button class="seg-btn" onclick="gameTab('grid', this)">المكانية</button>
+      <button class="seg-btn" onclick="gameTab('stroop', this)">التركيز</button>
+      <button class="seg-btn" onclick="gameTab('math', this)">الحساب</button>
+    </div>
+
+    <!-- Digit Span -->
+    <div id="game-digits" class="card">
+      <h2 class="card-title">🔢 تحدي ذاكرة الأرقام</h2>
+      <p class="muted">بتظهرلك أرقام لثوانٍ بسيطة، احفظها واكتبها بالترتيب. هذا يدرّب الذاكرة العاملة مباشرة.</p>
+      <div class="game-arena">
+        <div class="row-between" style="font-size:12px; color:var(--muted);">
+          <span>المستوى: <strong id="digLen" style="color:#fff">3</strong> أرقام</span>
+          <span>الأفضل: <strong id="digBest" style="color:#67e8f9">0</strong></span>
+        </div>
+        <div id="digDisplay" class="big-display">---</div>
+        <div id="digInputWrap" style="display:none;">
+          <input type="number" id="digInput" placeholder="اكتب الأرقام هنا..." style="text-align:center; font-size:20px; letter-spacing:4px; direction:ltr;">
+          <button class="btn btn-ok btn-block" onclick="checkDigits()">تحقق</button>
+        </div>
+        <button id="digStartBtn" class="btn btn-primary btn-block" onclick="startDigits()">ابدأ الجولة</button>
+        <p id="digMsg" class="muted mt-2"></p>
+      </div>
+    </div>
+
+    <!-- Visual Grid -->
+    <div id="game-grid" class="card" style="display:none;">
+      <h2 class="card-title">🟦 الذاكرة البصرية المكانية</h2>
+      <p class="muted">راقب المربعات اللي بتضوي، وبعدين اضغط عليها بنفس الترتيب.</p>
+      <div class="game-arena">
+        <div class="row-between" style="font-size:12px; color:var(--muted);">
+          <span>طول التسلسل: <strong id="gridLen" style="color:#fff">3</strong></span>
+          <span>الأفضل: <strong id="gridBest" style="color:#67e8f9">0</strong></span>
+        </div>
+        <div class="tile-grid" id="tileGrid" style="grid-template-columns: repeat(3, 1fr);"></div>
+        <button id="gridStartBtn" class="btn btn-primary btn-block" onclick="startGrid()">ابدأ التحدي</button>
+        <p id="gridMsg" class="muted mt-2"></p>
+      </div>
+    </div>
+
+    <!-- Stroop -->
+    <div id="game-stroop" class="card" style="display:none;">
+      <h2 class="card-title">🎨 اختبار ستروب (سرعة الانتباه)</h2>
+      <p class="muted">اضغط على <strong>لون الخط</strong> المكتوب فيه الكلمة، مش معنى الكلمة نفسها!</p>
+      <div class="game-arena">
+        <div class="row-between" style="font-size:12px; color:var(--muted);">
+          <span>النقاط: <strong id="strScore" style="color:#fff">0</strong></span>
+          <span>الوقت: <strong id="strTime" style="color:#fcd34d">30</strong> ث</span>
+        </div>
+        <div id="strWord" class="stroop-word">جاهز؟</div>
+        <div id="strBtns" class="stroop-btns" style="display:none;"></div>
+        <button id="strStartBtn" class="btn btn-cyan btn-block" onclick="startStroop()">ابدأ (30 ثانية)</button>
+        <p id="strMsg" class="muted mt-2"></p>
+      </div>
+    </div>
+
+    <!-- Mental Math -->
+    <div id="game-math" class="card" style="display:none;">
+      <h2 class="card-title">⚡ الحساب الذهني السريع</h2>
+      <p class="muted">حل أكبر عدد من المسائل البسيطة لتسريع معالجة دماغك.</p>
+      <div class="game-arena">
+        <div class="row-between" style="font-size:12px; color:var(--muted);">
+          <span>صح: <strong id="mathScore" style="color:#6ee7b7">0</strong></span>
+          <span>الأفضل: <strong id="mathBest" style="color:#67e8f9">0</strong></span>
+        </div>
+        <div id="mathQ" class="big-display" style="letter-spacing:1px;">? + ?</div>
+        <div id="mathChoices" class="grid-2" style="display:none;"></div>
+        <button id="mathStartBtn" class="btn btn-primary btn-block" onclick="startMath()">ابدأ مسألة جديدة</button>
+        <p id="mathMsg" class="muted mt-2"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 5: HABITS / REPROGRAMMING -->
+  <section id="page-habits" class="page">
+    <div class="card">
+      <h2 class="card-title">⏱️ مؤقت التركيز العميق</h2>
+      <p class="muted">اختَر مدة وركّز على مهمة وحدة فقط بدون مقاطعة.</p>
+      <div class="timer-circle">
+        <div class="timer-num" id="timerDisplay">25:00</div>
+        <div class="timer-lbl" id="timerStatus">جاهز للتركيز</div>
+      </div>
+      <div class="grid-3 mb-0" style="margin-bottom:10px;">
+        <button class="btn btn-ghost btn-sm" onclick="setTimer(15)">15 دقيقة</button>
+        <button class="btn btn-ghost btn-sm" onclick="setTimer(25)">25 دقيقة</button>
+        <button class="btn btn-ghost btn-sm" onclick="setTimer(45)">45 دقيقة</button>
+      </div>
+      <div class="grid-2">
+        <button class="btn btn-primary" id="timerToggleBtn" onclick="toggleTimer()">ابدأ</button>
+        <button class="btn btn-ghost" onclick="resetTimer()">إعادة ضبط</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">⚙️ برمجة عادات الدماغ اليومية</h2>
+      <p class="muted" style="margin-bottom:10px;">تكرار نفس العادات الصغيرة يومياً يعيد تشكيل مسارات دماغك تلقائياً.</p>
+      <div id="habitList"></div>
+      <div class="row mt-2">
+        <input type="text" id="newHabitInput" placeholder="أضف عادة جديدة..." style="margin-bottom:0;">
+        <button class="btn btn-cyan btn-sm" onclick="addHabit()" style="white-space:nowrap; height:44px;">إضافة</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🎯 نية وهدف اليوم</h2>
+      <textarea id="goalInput" rows="2" placeholder="اكتب جملة وحدة تبرمج فيها تركيزك اليوم..."></textarea>
+      <button class="btn btn-primary btn-block" onclick="saveGoal()">حفظ الهدف</button>
+    </div>
+  </section>
+
+</main>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="go('home')"><span class="ico">🏠</span><span>اليوم</span></button>
+  <button class="nav-btn" onclick="go('basics')"><span class="ico">🔬</span><span>الدماغ</span></button>
+  <button class="nav-btn" onclick="go('memory')"><span class="ico">🗂️</span><span>الحفظ</span></button>
+  <button class="nav-btn" onclick="go('games')"><span class="ico">🎮</span><span>الذكاء</span></button>
+  <button class="nav-btn" onclick="go('habits')"><span class="ico">⚙️</span><span>البرمجة</span></button>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const STORAGE_KEY = 'aql_thaki_state_v1';
+
+const REGIONS = {
+  pfc: {
+    name: 'قشرة الفص الجبهي (Prefrontal Cortex)',
+    desc: 'هاي "غرفة القيادة" في دماغك: مسؤولة عن التركيز، التخطيط، اتخاذ القرار، وضبط النفس ضد المشتتات.',
+    tip: 'كيف تقويها؟ اشتغل على مهمة وحدة فقط لمدة 20-25 دقيقة بدون هاتف (مؤقت التركيز) وتمرن على اختبار ستروب.'
+  },
+  hippo: {
+    name: 'الحُصين (Hippocampus)',
+    desc: 'المركز الأساسي لتحويل المعلومات الجديدة من ذاكرة مؤقتة قصيرة المدى إلى ذاكرة طويلة المدى عشان ما تنساها.',
+    tip: 'كيف تقويه؟ النوم الكافي (7-8 ساعات)، المشي اليومي، والمراجعة المتباعدة بالبطاقات.'
+  },
+  par: {
+    name: 'الفص الجداري (Parietal Lobe)',
+    desc: 'يعالج المعلومات المكانية، الأرقام، والانتباه للتفاصيل اللي حواليك.',
+    tip: 'كيف تقويه؟ العب تحدي المربعات المكانية ومسائل الحساب الذهني السريع.'
+  },
+  temp: {
+    name: 'الفص الصدغي (Temporal Lobe)',
+    desc: 'مرتبط بفهم اللغة، الأصوات، وتخزين القصص والمفاهيم المرتبطة بالمعنى.',
+    tip: 'كيف تقويه؟ اشرح أي معلومة تتعلمها بصوتك وبأسلوبك البسيط (تقنية فاينمان).'
+  },
+  cer: {
+    name: 'المخيخ (Cerebellum)',
+    desc: 'ينظم الحركة، التوازن، وتحويل المهارات الصعبة إلى "عادات تلقائية" بدون مجهود.',
+    tip: 'كيف تقويه؟ التكرار الهادئ للمهارة بنفس الوقت يومياً حتى تصبح عادة.'
+  },
+  occ: {
+    name: 'الفص القذالي (Occipital Lobe)',
+    desc: 'المسؤول الأول عن معالجة الصور والتصور البصري، وهو سر قصر الذاكرة.',
+    tip: 'كيف تقويه؟ حوّل كل معلومة جامدة لصورة غريبة أو قصة بصرية في خيالك.'
+  }
+};
+
+const LAWS = [
+  {
+    title: '1) المرونة العصبية (Neuroplasticity)',
+    tag: 'الأساس',
+    body: 'دماغك مش جامد. كل مرة تتدرب فيها على مهارة أو فكرة جديدة، تتكوّن وتتقوى وصلات عصبية جديدة مثل الطريق الترابي اللي يتحول لشارع سريع مع التكرار.',
+    tip: 'التطبيق: التدريب 10 دقائق يومياً أقوى بكثير من ساعتين مرة في الأسبوع.'
+  },
+  {
+    title: '2) منحنى النسيان (Forgetting Curve)',
+    tag: 'عدم النسيان',
+    body: 'بدون مراجعة، الإنسان ينسى جزءاً كبيراً من المعلومة الجديدة خلال أول 24 ساعة. النسيان مش "غباء"، بل فلتر طبيعي للدماغ يشيل المعلومات اللي ما انطلبت مرة ثانية.',
+    tip: 'التطبيق: راجع المعلومة بعد يوم، ثم بعد 3 أيام، ثم أسبوع عشان تعطي دماغك إشارة: "هاي مهمة، احفظها!"'
+  },
+  {
+    title: '3) الاسترجاع النشط (Active Recall)',
+    tag: 'أسرع حفظ',
+    body: 'قراءة الصفحة 5 مرات تعطي "وهم الفهم"، بينما إغلاق الصفحة ومحاولة استرجاع المعلومة من راسك هي التمرين الحقيقي اللي يرسخها.',
+    tip: 'التطبيق: استخدم البطاقات في قسم "الحفظ" وجاوب بصوتك قبل ما تقلب البطاقة.'
+  },
+  {
+    title: '4) النوم وتثبيت الذاكرة',
+    tag: 'ضروري',
+    body: 'خلال النوم العميق يعيد الدماغ ترتيب أحداث اليوم وينقل المهم منها إلى الذاكرة طويلة المدى وينظف نواتج الإرهاق.',
+    tip: 'التطبيق: راجع أصعب 3 بطاقات قبل النوم بربع ساعة، ولا تسهر على الهاتف.'
+  },
+  {
+    title: '5) التجميع والربط (Chunking)',
+    tag: 'ذكاء',
+    body: 'الذاكرة العاملة ما بتحمل أشياء كثيرة مفرقة بنفس الوقت. لمّا تجمّع المعلومات في مجموعات أو تربطها بشي بتعرفه، قدرتك على الحفظ تتضاعف.',
+    tip: 'التطبيق: احفظ الأرقام على شكل أزواج أو ثلاثيات (مثل رقم هاتف) بدل رقم واحد طويل.'
+  }
+];
+
+const METHODS = [
+  {
+    title: 'قصر الذاكرة (Memory Palace)',
+    tag: 'بصري',
+    body: 'تخيّل بيتك أو طريق بتعرفه منيح، وحط كل معلومة بدك تحفظها كـ"صورة غريبة ومضحكة" في غرفة أو زاوية محددة. وقت الامتحان أو الكلام، امشِ في خيالك داخل البيت بتتذكرها بالترتيب.',
+    tip: 'كل ما كانت الصورة أغرب وأوضح بصرياً، كل ما كان تذكرها أسهل.'
+  },
+  {
+    title: 'تقنية فاينمان (Feynman)',
+    tag: 'فهم عميق',
+    body: '1. اكتب اسم المفهوم. 2. اشرحه بكلمات بسيطة كأنك تشرحه لطفل عمره 10 سنوات. 3. أي مكان تتعثر فيه، ارجع راجعه. 4. بسّط الشرح أكثر.',
+    tip: 'إذا ما قدرت تبسّط الفكرة، معناها لسه ما استقرّت في ذاكرتك.'
+  },
+  {
+    title: 'قاعدة 1 - 3 - 7 - 21',
+    tag: 'جدول مراجعة',
+    body: 'راجع أي معلومة مهمة: في اليوم الأول (1)، بعد 3 أيام (3)، بعد أسبوع (7)، وبعد 3 أسابيع (21). بعدها بتصير شبه ثابتة.',
+    tip: 'تطبيقنا يطبّق فكرة التكرار المتباعد تلقائياً في بطاقات الحفظ.'
+  },
+  {
+    title: 'الربط بالمشاعر والقصة',
+    tag: 'ترسيخ',
+    body: 'الدماغ ينسى القوائم الجافة بسرعة، لكنه يتذكر القصص بسهولة. اجمع 5 كلمات أو نقاط داخل قصة وحدة قصيرة.',
+    tip: 'استخدمها لحفظ القوائم، الخطوات، أو المصطلحات الجديدة.'
+  }
+];
+
+const TIPS = [
+  'الذاكرة عضلة: كل ما حاولت تتذكر المعلومة قبل ما تشوف الجواب، كل ما صارت أسرع وأقوى.',
+  'التركيز المتقطع بالهاتف يأخذ منك طاقة ذهنية أكبر من الشغل نفسه. أغلق الإشعارات 25 دقيقة.',
+  'شرب كوب ماء ومشي خفيف 10 دقائق يرفع تدفق الدم للدماغ ويحسّن الانتباه فوراً.',
+  'الكتابة بخط اليد أو الشرح بصوت عالٍ تفعّل مناطق أكثر في الدماغ من القراءة الصامتة.',
+  'لا تحفظ كل شيء دفعة وحدة؛ قسّم المعلومة لقطع صغيرة وراجعها على أيام متباعدة.'
+];
+
+const DEFAULT_CARDS = [
+  { id: 1, cat: 'أساسيات الدماغ', q: 'ما هي المرونة العصبية (Neuroplasticity)؟', a: 'قدرة الدماغ على تكوين وتقوية وصلات عصبية جديدة مع التعلم والتكرار اليومي.', interval: 0, due: 0 },
+  { id: 2, cat: 'أساسيات الدماغ', q: 'أي جزء في الدماغ مسؤول عن تثبيت الذاكرة طويلة المدى؟', a: 'الحُصين (Hippocampus)، ويشتغل بأفضل كفاءة مع النوم الجيد والمراجعة المتباعدة.', interval: 0, due: 0 },
+  { id: 3, cat: 'طرق الحفظ', q: 'ما هو أقوى بديل لإعادة القراءة المتكررة؟', a: 'الاسترجاع النشط (Active Recall): اختبر نفسك وحاول استرجاع المعلومة من راسك.', interval: 0, due: 0 },
+  { id: 4, cat: 'برمجة الدماغ', q: 'لماذا ننسى معظم المعلومات الجديدة خلال أول 24 ساعة؟', a: 'بسبب منحنى النسيان؛ المراجعة في الوقت الصحيح تمنع الدماغ من حذف المعلومة.', interval: 0, due: 0 }
+];
+
+const DEFAULT_HABITS = [
+  { id: 'h1', text: 'شرب كوب ماء عند الاستيقاظ', done: false },
+  { id: 'h2', text: 'لا هاتف أول 30 دقيقة من اليوم', done: false },
+  { id: 'h3', text: '10 دقائق قراءة أو تعلم مركّز', done: false },
+  { id: 'h4', text: 'مراجعة بطاقات الحفظ قبل النوم', done: false },
+  { id: 'h5', text: 'حركة أو مشي 15 دقيقة', done: false }
+];
+
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {
+    xp: 0,
+    streak: 0,
+    lastActiveDate: '',
+    lastResetDate: todayStr(),
+    missions: { basics: false, memory: false, game: false, focus: false },
+    cards: DEFAULT_CARDS,
+    habits: DEFAULT_HABITS,
+    bestDigits: 0,
+    bestGrid: 0,
+    bestMath: 0,
+    focusSessions: 0,
+    goal: ''
+  };
+}
+
+let state = loadState();
+
+// Daily reset for missions & habits
+if (state.lastResetDate !== todayStr()) {
+  state.lastResetDate = todayStr();
+  state.missions = { basics: false, memory: false, game: false, focus: false };
+  state.habits = (state.habits || DEFAULT_HABITS).map(h => ({ ...h, done: false }));
+  saveState();
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2100);
+}
+
+function markActiveAndXp(amount, missionKey) {
+  const td = todayStr();
+  if (state.lastActiveDate !== td) {
+    const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+    const yStr = yesterday.getFullYear() + '-' + String(yesterday.getMonth()+1).padStart(2,'0') + '-' + String(yesterday.getDate()).padStart(2,'0');
+    state.streak = (state.lastActiveDate === yStr) ? (state.streak + 1) : 1;
+    state.lastActiveDate = td;
+  }
+  state.xp += amount;
+  if (missionKey && state.missions[missionKey] === false) {
+    state.missions[missionKey] = true;
+  }
+  saveState();
+  renderHeaderAndHome();
+}
+
+function go(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  const map = { home:0, basics:1, memory:2, games:3, habits:4 };
+  document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', i === map[page]));
+  window.scrollTo(0, 0);
+  if (page === 'memory') renderMemory();
+  if (page === 'home') renderHeaderAndHome();
+}
+
+function renderHeaderAndHome() {
+  const lvl = Math.floor(state.xp / 100) + 1;
+  const inLvl = state.xp % 100;
+  const titles = ['مبتدئ ذكي', 'باحث عن المعرفة', 'ذاكرة صاعدة', 'تركيز حديدي', 'عقل استراتيجي', 'عبقري منضبط'];
+  const title = titles[Math.min(lvl - 1, titles.length - 1)];
+
+  document.getElementById('hdrStreak').textContent = state.streak;
+  document.getElementById('hdrXp').textContent = state.xp;
+  document.getElementById('lvlBadge').textContent = `المستوى ${lvl} • ${title}`;
+  document.getElementById('lvlBar').style.width = `${inLvl}%`;
+  document.getElementById('xpText').textContent = `${inLvl} / 100 نقطة للمستوى التالي`;
+
+  const dueCount = state.cards.filter(c => (c.due || 0) <= Date.now()).length;
+  document.getElementById('statDue').textContent = dueCount;
+  document.getElementById('statBestNum').textContent = state.bestDigits || 0;
+  document.getElementById('statFocus').textContent = state.focusSessions || 0;
+
+  const mItems = [
+    { key: 'basics', label: 'استكشف درساً من أساسيات الدماغ', go: 'basics' },
+    { key: 'memory', label: 'راجع بطاقة حفظ واحدة على الأقل', go: 'memory' },
+    { key: 'game', label: 'العب جولة تدريب ذكاء', go: 'games' },
+    { key: 'focus', label: 'أكمل جلسة تركيز أو عادة يومية', go: 'habits' }
+  ];
+  const doneCnt = mItems.filter(m => state.missions[m.key]).length;
+  document.getElementById('todayDoneText').textContent = `${doneCnt} / 4 مهام اليوم`;
+
+  document.getElementById('missionList').innerHTML = mItems.map(m => `
+    <div class="mission-item ${state.missions[m.key] ? 'done' : ''}" onclick="go('${m.go}')">
+      <div class="mission-left">
+        <div class="check-circle">${state.missions[m.key] ? '✓' : ''}</div>
+        <span class="mission-text">${m.label}</span>
+      </div>
+      <span style="color:var(--muted); font-size:13px;">←</span>
+    </div>
+  `).join('');
+
+  const tipIdx = new Date().getDate() % TIPS.length;
+  document.getElementById('dailyTip').textContent = TIPS[tipIdx];
+}
+
+// BASICS
+function selectRegion(id) {
+  const r = REGIONS[id];
+  document.getElementById('regTitle').textContent = r.name;
+  document.getElementById('regDesc').textContent = r.desc;
+  document.getElementById('regTip').textContent = r.tip;
+  document.querySelectorAll('.region-chip').forEach(ch => ch.classList.toggle('active', ch.dataset.id === id));
+  Object.keys(REGIONS).forEach(k => {
+    const el = document.getElementById('svg-' + k);
+    if (el) el.setAttribute('stroke-width', k === id ? '3.5' : '1.5');
+  });
+  if (!state.missions.basics) {
+    markActiveAndXp(5, 'basics');
+  }
+}
+
+function initBasics() {
+  const names = { pfc:'الجبهي', hippo:'الحُصين', par:'الجداري', temp:'الصدغي', cer:'المخيخ', occ:'القذالي' };
+  document.getElementById('regionChips').innerHTML = Object.keys(names).map(k =>
+    `<button class="region-chip" data-id="${k}" onclick="selectRegion('${k}')">${names[k]}</button>`
+  ).join('');
+  const r = REGIONS.pfc;
+  document.getElementById('regTitle').textContent = r.name;
+  document.getElementById('regDesc').textContent = r.desc;
+  document.getElementById('regTip').textContent = r.tip;
+  document.querySelector('.region-chip[data-id="pfc"]').classList.add('active');
+
+  document.getElementById('lawsList').innerHTML = LAWS.map((l, i) => `
+    <div class="brain-item ${i===0?'open':''}" onclick="this.classList.toggle('open'); if(!state.missions.basics){markActiveAndXp(5,'basics');}">
+      <div class="brain-head"><span>${l.title}</span><span class="tag">${l.tag}</span></div>
+      <div class="brain-body"><div>${l.body}</div><div class="tip-box">${l.tip}</div></div>
+    </div>
+  `).join('');
+
+  document.getElementById('methodsList').innerHTML = METHODS.map((l, i) => `
+    <div class="brain-item ${i===0?'open':''}" onclick="this.classList.toggle('open')">
+      <div class="brain-head"><span>${l.title}</span><span class="tag">${l.tag}</span></div>
+      <div class="brain-body"><div>${l.body}</div><div class="tip-box">${l.tip}</div></div>
+    </div>
+  `).join('');
+}
+
+// MEMORY
+let isFlipped = false;
+function memTab(tab, btn) {
+  ['review','add','methods'].forEach(t => document.getElementById('mem-' + t).style.display = (t === tab ? 'block' : 'none'));
+  btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (tab === 'review') renderMemory();
+}
+
+function renderMemory() {
+  const now = Date.now();
+  const due = state.cards.filter(c => (c.due || 0) <= now);
+  document.getElementById('dueBadge').textContent = `${due.length} مستحقة`;
+  document.getElementById('totalCardsLbl').textContent = `${state.cards.length} بطاقة`;
+
+  const area = document.getElementById('reviewArea');
+  if (due.length === 0) {
+    area.innerHTML = `<div style="text-align:center; padding:18px 8px;">
+      <div style="font-size:40px;">🎉</div>
+      <h3 style="margin:8px 0 4px;">ممتاز! أنهيت مراجعة اليوم</h3>
+      <p class="muted">ارجع بكرة أو أضف بطاقات جديدة من تبويب "إضافة بطاقة".</p>
+      <button class="btn btn-ghost btn-sm mt-2" onclick="practiceAll()">مراجعة عشوائية للتمرين</button>
+    </div>`;
+  } else {
+    const c = due[0];
+    isFlipped = false;
+    area.innerHTML = `
+      <div class="flash-wrap">
+        <div class="flashcard" id="activeFlash" onclick="flipCard(${c.id})">
+          <div class="fc-cat">${esc(c.cat)}</div>
+          <div class="fc-text" id="fcText">${esc(c.q)}</div>
+          <div class="fc-hint" id="fcHint">اضغط لإظهار الجواب</div>
+        </div>
+      </div>
+      <div id="rateBtns" style="display:none;">
+        <div class="grid-2" style="gap:8px;">
+          <button class="btn btn-danger btn-sm" onclick="rateCard(${c.id}, 0)">نسيتها (اليوم)</button>
+          <button class="btn btn-warn btn-sm" onclick="rateCard(${c.id}, 1)">صعبة (يوم)</button>
+          <button class="btn btn-cyan btn-sm" onclick="rateCard(${c.id}, 3)">سهلة (3 أيام)</button>
+          <button class="btn btn-ok btn-sm" onclick="rateCard(${c.id}, 7)">ممتازة (7 أيام)</button>
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById('allCardsList').innerHTML = state.cards.map(c => {
+    const remDays = Math.max(0, Math.ceil(((c.due || 0) - now) / 86400000));
+    const status = remDays === 0 ? 'مستحقة الآن' : `بعد ${remDays} يوم`;
+    return `<div class="saved-card">
+      <div><strong>${esc(c.q)}</strong><span>${esc(c.cat)} • ${status}</span></div>
+      <button class="btn btn-ghost btn-sm" style="color:#fda4af" onclick="delCard(${c.id})">حذف</button>
+    </div>`;
+  }).join('');
+}
+
+function flipCard(id) {
+  const c = state.cards.find(x => x.id === id);
+  if (!c) return;
+  isFlipped = !isFlipped;
+  const el = document.getElementById('activeFlash');
+  el.classList.toggle('flipped', isFlipped);
+  document.getElementById('fcText').textContent = isFlipped ? c.a : c.q;
+  document.getElementById('fcHint').textContent = isFlipped ? 'قيّم تذكّرك للمعلومة بالأسفل' : 'اضغط لإظهار الجواب';
+  document.getElementById('rateBtns').style.display = isFlipped ? 'block' : 'none';
+}
+
+function rateCard(id, days) {
+  const c = state.cards.find(x => x.id === id);
+  if (!c) return;
+  c.interval = days;
+  c.due = days === 0 ? Date.now() + 10 * 60 * 1000 : Date.now() + days * 86400000;
+  markActiveAndXp(days === 0 ? 3 : 8, 'memory');
+  toast(days === 0 ? 'ستظهر لك بعد قليل للتثبيت' : `ممتاز! ستتراجع بعد ${days} أيام (+8)`);
+  renderMemory();
+}
+
+function practiceAll() {
+  state.cards.forEach(c => c.due = 0);
+  saveState();
+  renderMemory();
+}
+
+function addCard() {
+  const cat = document.getElementById('newCat').value;
+  const q = document.getElementById('newQ').value.trim();
+  const a = document.getElementById('newA').value.trim();
+  if (!q || !a) { toast('اكتب السؤال والجواب أولاً'); return; }
+  state.cards.unshift({ id: Date.now(), cat, q, a, interval: 0, due: 0 });
+  document.getElementById('newQ').value = '';
+  document.getElementById('newA').value = '';
+  markActiveAndXp(10, null);
+  toast('تمت إضافة البطاقة (+10 نقاط)');
+  renderMemory();
+}
+
+function delCard(id) {
+  state.cards = state.cards.filter(c => c.id !== id);
+  saveState();
+  renderMemory();
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// GAMES
+function gameTab(tab, btn) {
+  ['digits','grid','stroop','math'].forEach(t => document.getElementById('game-' + t).style.display = (t === tab ? 'block' : 'none'));
+  btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// 1. Digit Span
+let digLen = 3, digTarget = '';
+function startDigits() {
+  document.getElementById('digBest').textContent = state.bestDigits || 0;
+  document.getElementById('digLen').textContent = digLen;
+  document.getElementById('digStartBtn').style.display = 'none';
+  document.getElementById('digInputWrap').style.display = 'none';
+  document.getElementById('digMsg').textContent = 'احفظ الرقم...';
+  digTarget = '';
+  for (let i = 0; i < digLen; i++) digTarget += Math.floor(Math.random() * 10);
+  document.getElementById('digDisplay').textContent = digTarget;
+  const showMs = Math.max(1200, digLen * 480);
+  setTimeout(() => {
+    document.getElementById('digDisplay').textContent = '••••';
+    document.getElementById('digInputWrap').style.display = 'block';
+    document.getElementById('digInput').value = '';
+    document.getElementById('digInput').focus();
+    document.getElementById('digMsg').textContent = 'اكتب الرقم اللي شفته بالترتيب';
+  }, showMs);
+}
+function checkDigits() {
+  const val = document.getElementById('digInput').value.trim();
+  if (val === digTarget) {
+    if (digLen > (state.bestDigits || 0)) state.bestDigits = digLen;
+    markActiveAndXp(10, 'game');
+    document.getElementById('digBest').textContent = state.bestDigits;
+    document.getElementById('digMsg').textContent = `صح! الرقم ${digTarget}. زدنا الصعوبة! (+10 نقاط)`;
+    digLen++;
+    toast('ذاكرة قوية! +10 نقاط');
+  } else {
+    document.getElementById('digMsg').textContent = `خطأ — الصحيح كان ${digTarget}. رجعنا لـ 3 أرقام للتمرين.`;
+    digLen = 3;
+  }
+  document.getElementById('digLen').textContent = digLen;
+  document.getElementById('digInputWrap').style.display = 'none';
+  document.getElementById('digStartBtn').style.display = 'inline-flex';
+  document.getElementById('digStartBtn').textContent = 'الجولة التالية';
+}
+
+// 2. Visual Grid
+let gridLen = 3, gridSeq = [], userSeq = [], gridLock = true;
+function buildGrid() {
+  const g = document.getElementById('tileGrid');
+  g.innerHTML = '';
+  for (let i = 0; i < 9; i++) {
+    const t = document.createElement('button');
+    t.className = 'tile';
+    t.onclick = () => tapTile(i, t);
+    g.appendChild(t);
+  }
+}
+function startGrid() {
+  document.getElementById('gridBest').textContent = state.bestGrid || 0;
+  document.getElementById('gridLen').textContent = gridLen;
+  document.getElementById('gridStartBtn').style.display = 'none';
+  document.getElementById('gridMsg').textContent = 'راقب الترتيب...';
+  gridLock = true; userSeq = []; gridSeq = [];
+  for (let i = 0; i < gridLen; i++) gridSeq.push(Math.floor(Math.random() * 9));
+  const tiles = document.querySelectorAll('#tileGrid .tile');
+  gridSeq.forEach((idx, step) => {
+    setTimeout(() => { tiles[idx].classList.add('lit'); }, step * 680 + 250);
+    setTimeout(() => { tiles[idx].classList.remove('lit'); }, step * 680 + 620);
+  });
+  setTimeout(() => {
+    gridLock = false;
+    document.getElementById('gridMsg').textContent = 'دورك! اضغط نفس المربعات بالترتيب';
+  }, gridSeq.length * 680 + 350);
+}
+function tapTile(i, el) {
+  if (gridLock) return;
+  const step = userSeq.length;
+  if (gridSeq[step] === i) {
+    el.classList.add('ok');
+    setTimeout(() => el.classList.remove('ok'), 220);
+    userSeq.push(i);
+    if (userSeq.length === gridSeq.length) {
+      gridLock = true;
+      if (gridLen > (state.bestGrid || 0)) state.bestGrid = gridLen;
+      markActiveAndXp(10, 'game');
+      document.getElementById('gridBest').textContent = state.bestGrid;
+      document.getElementById('gridMsg').textContent = 'ممتاز! ذاكرتك البصرية حادة (+10 نقاط)';
+      gridLen = Math.min(9, gridLen + 1);
+      document.getElementById('gridStartBtn').style.display = 'inline-flex';
+      document.getElementById('gridStartBtn').textContent = 'المستوى التالي';
+    }
+  } else {
+    gridLock = true;
+    el.classList.add('bad');
+    setTimeout(() => el.classList.remove('bad'), 350);
+    document.getElementById('gridMsg').textContent = 'ترتيب خاطئ — جرّب مرة ثانية!';
+    gridLen = 3;
+    document.getElementById('gridStartBtn').style.display = 'inline-flex';
+    document.getElementById('gridStartBtn').textContent = 'أعد المحاولة';
+  }
+}
+
+// 3. Stroop
+const COLORS = [
+  { name: 'أحمر', hex: '#f43f5e' },
+  { name: 'أزرق', hex: '#38bdf8' },
+  { name: 'أخضر', hex: '#10b981' },
+  { name: 'أصفر', hex: '#facc15' }
+];
+let strScore = 0, strTimer = null, strLeft = 30, strAns = '';
+function startStroop() {
+  strScore = 0; strLeft = 30;
+  document.getElementById('strScore').textContent = 0;
+  document.getElementById('strTime').textContent = 30;
+  document.getElementById('strMsg').textContent = 'اختَر لون الخط، مش معنى الكلمة!';
+  document.getElementById('strStartBtn').style.display = 'none';
+  document.getElementById('strBtns').style.display = 'grid';
+  document.getElementById('strBtns').innerHTML = COLORS.map(c =>
+    `<button class="btn" style="background:${c.hex}; color:#0b1020;" onclick="pickStroop('${c.name}')">${c.name}</button>`
+  ).join('');
+  nextStroop();
+  clearInterval(strTimer);
+  strTimer = setInterval(() => {
+    strLeft--;
+    document.getElementById('strTime').textContent = strLeft;
+    if (strLeft <= 0) {
+      clearInterval(strTimer);
+      document.getElementById('strBtns').style.display = 'none';
+      document.getElementById('strStartBtn').style.display = 'inline-flex';
+      document.getElementById('strWord').textContent = 'انتهى الوقت!';
+      document.getElementById('strWord').style.color = '#fff';
+      document.getElementById('strMsg').textContent = `نتيجتك: ${strScore} إجابة صحيحة.`;
+      if (strScore > 0) { markActiveAndXp(Math.min(20, strScore * 2), 'game'); toast(`أحسنت! +${Math.min(20, strScore * 2)} نقطة`); }
+    }
+  }, 1000);
+}
+function nextStroop() {
+  const wordObj = COLORS[Math.floor(Math.random() * COLORS.length)];
+  const inkObj = COLORS[Math.floor(Math.random() * COLORS.length)];
+  strAns = inkObj.name;
+  const w = document.getElementById('strWord');
+  w.textContent = wordObj.name;
+  w.style.color = inkObj.hex;
+}
+function pickStroop(name) {
+  if (name === strAns) {
+    strScore++;
+    document.getElementById('strScore').textContent = strScore;
+  }
+  nextStroop();
+}
+
+// 4. Mental Math
+let mathScore = 0, mathAns = 0;
+function startMath() {
+  document.getElementById('mathBest').textContent = state.bestMath || 0;
+  document.getElementById('mathStartBtn').style.display = 'none';
+  document.getElementById('mathChoices').style.display = 'grid';
+  nextMath();
+}
+function nextMath() {
+  const a = 5 + Math.floor(Math.random() * 25);
+  const b = 3 + Math.floor(Math.random() * 20);
+  const op = Math.random() > 0.4 ? '+' : '-';
+  mathAns = op === '+' ? a + b : Math.max(a,b) - Math.min(a,b);
+  const txt = op === '+' ? `${a} + ${b}` : `${Math.max(a,b)} - ${Math.min(a,b)}`;
+  document.getElementById('mathQ').textContent = txt;
+  const opts = new Set([mathAns]);
+  while (opts.size < 4) {
+    const delta = (Math.floor(Math.random() * 9) + 1) * (Math.random() > 0.5 ? 1 : -1);
+    if (mathAns + delta >= 0) opts.add(mathAns + delta);
+  }
+  const arr = Array.from(opts).sort(() => Math.random() - 0.5);
+  document.getElementById('mathChoices').innerHTML = arr.map(v =>
+    `<button class="btn btn-ghost" onclick="pickMath(${v})">${v}</button>`
+  ).join('');
+}
+function pickMath(v) {
+  if (v === mathAns) {
+    mathScore++;
+    if (mathScore > (state.bestMath || 0)) state.bestMath = mathScore;
+    document.getElementById('mathScore').textContent = mathScore;
+    document.getElementById('mathBest').textContent = state.bestMath;
+    document.getElementById('mathMsg').textContent = 'صح! استمر بنفس السرعة.';
+    if (mathScore % 3 === 0) markActiveAndXp(6, 'game');
+  } else {
+    document.getElementById('mathMsg').textContent = `الصحيح كان ${mathAns}. تم تصفير السلسلة.`;
+    mathScore = 0;
+    document.getElementById('mathScore').textContent = 0;
+  }
+  nextMath();
+}
+
+// HABITS & TIMER
+let timerSeconds = 25 * 60, timerDefault = 25 * 60, timerInt = null;
+function fmtTime(s) {
+  return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+}
+function setTimer(mins) {
+  clearInterval(timerInt); timerInt = null;
+  timerDefault = mins * 60; timerSeconds = timerDefault;
+  document.getElementById('timerDisplay').textContent = fmtTime(timerSeconds);
+  document.getElementById('timerToggleBtn').textContent = 'ابدأ';
+  document.getElementById('timerStatus').textContent = `جلسة ${mins} دقيقة`;
+}
+function toggleTimer() {
+  if (timerInt) {
+    clearInterval(timerInt); timerInt = null;
+    document.getElementById('timerToggleBtn').textContent = 'متابعة';
+    document.getElementById('timerStatus').textContent = 'متوقف مؤقتاً';
+  } else {
+    document.getElementById('timerToggleBtn').textContent = 'إيقاف مؤقت';
+    document.getElementById('timerStatus').textContent = 'ركّز الآن...';
+    timerInt = setInterval(() => {
+      timerSeconds--;
+      document.getElementById('timerDisplay').textContent = fmtTime(timerSeconds);
+      if (timerSeconds <= 0) {
+        clearInterval(timerInt); timerInt = null;
+        state.focusSessions = (state.focusSessions || 0) + 1;
+        markActiveAndXp(20, 'focus');
+        document.getElementById('timerStatus').textContent = 'أنهيت الجلسة! أحسنت';
+        document.getElementById('timerToggleBtn').textContent = 'ابدأ';
+        toast('جلسة تركيز مكتملة! +20 نقطة');
+        timerSeconds = timerDefault;
+      }
+    }, 1000);
+  }
+}
+function resetTimer() {
+  clearInterval(timerInt); timerInt = null;
+  timerSeconds = timerDefault;
+  document.getElementById('timerDisplay').textContent = fmtTime(timerSeconds);
+  document.getElementById('timerToggleBtn').textContent = 'ابدأ';
+  document.getElementById('timerStatus').textContent = 'جاهز للتركيز';
+}
+
+function renderHabits() {
+  document.getElementById('habitList').innerHTML = state.habits.map((h, i) => `
+    <div class="mission-item ${h.done ? 'done' : ''}" onclick="toggleHabit(${i})">
+      <div class="mission-left">
+        <div class="check-circle">${h.done ? '✓' : ''}</div>
+        <span class="mission-text">${esc(h.text)}</span>
+      </div>
+      <button class="btn btn-ghost btn-sm" style="padding:4px 8px; color:#fda4af" onclick="event.stopPropagation(); delHabit(${i})">×</button>
+    </div>
+  `).join('');
+  document.getElementById('goalInput').value = state.goal || '';
+}
+function toggleHabit(i) {
+  state.habits[i].done = !state.habits[i].done;
+  if (state.habits[i].done) {
+    markActiveAndXp(5, 'focus');
+    toast('عادة مسجّلة! +5 نقاط');
+  } else {
+    saveState();
+  }
+  renderHabits();
+}
+function addHabit() {
+  const inp = document.getElementById('newHabitInput');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  state.habits.push({ id: 'h' + Date.now(), text: txt, done: false });
+  inp.value = '';
+  saveState();
+  renderHabits();
+}
+function delHabit(i) {
+  state.habits.splice(i, 1);
+  saveState();
+  renderHabits();
+}
+function saveGoal() {
+  state.goal = document.getElementById('goalInput').value.trim();
+  saveState();
+  toast('تم حفظ هدف اليوم');
+}
+
+// Init
+initBasics();
+buildGrid();
+renderHabits();
+renderHeaderAndHome();
+renderMemory();
+</script>
+</body>
+</html>
